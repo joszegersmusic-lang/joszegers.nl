@@ -1,4 +1,6 @@
 # Teksten voor joszegers.nl, per taal. Na een wijziging: python3 build/build.py
+# Bronnen: defensie.nl (Fanfare 'Bereden Wapens'), philharmonie.nl, conservatoriummaastricht.nl,
+# maestropodcast.nl en eerder door Jos goedgekeurde teksten.
 
 SPOTIFY = "https://open.spotify.com/show/6qAP26fsxaBlMo9mdwS8JP"
 APPLE = "https://podcasts.apple.com/nl/podcast/maestro-d%C3%A9-podcast-over-dirigeren/id6809125230"
@@ -28,30 +30,45 @@ LANGS["nl"] = {
     "job": "Dirigent",
     "title": "Jos Zegers, dirigent",
     "description": "Jos Zegers is dirigent van de Fanfare Bereden Wapens en hoofdvakdocent HaFaBra-directie aan Conservatorium Maastricht. Daarnaast is hij chef-dirigent van het Kerkraads Symfonie Orkest en dirigent van Philharmonie Sittard.",
-    "ui": {"skip": "Naar de inhoud", "menu": "Menu", "nav": "Hoofdmenu", "dark": "Donkere weergave", "intro": "Introductie"},
+    "ui": {"skip": "Naar de inhoud", "menu": "Menu", "nav": "Hoofdmenu", "dark": "Nachtmodus aan", "light": "Nachtmodus uit",
+           "night": "Nacht", "day": "Dag", "keys": "Tip: typ een letter (A–G) om naar dat onderdeel te springen, zoals een studieletter in de partituur.",
+           "intro": "Introductie"},
     "sections": [("functies", "Functies"), ("biografie", "Biografie"), ("onderwijs", "Onderwijs"), ("maestro", "Maestro"),
                  ("projecten", "Projecten"), ("samenspel", "Samenspel"), ("contact", "Contact")],
     "lead": "Dirigent van de Fanfare Bereden Wapens en hoofdvakdocent HaFaBra-directie aan Conservatorium Maastricht. Daarnaast chef-dirigent van het Kerkraads Symfonie Orkest en dirigent van Philharmonie Sittard.",
     "hero_alt": "Jos Zegers dirigeert een symfonieorkest.",
     "positions": [
-        {"name": "Fanfare Bereden Wapens", "role": "Dirigent sinds 2022",
-         "text": "Beroepsfanfare van de Koninklijke Landmacht. Het orkest speelt bij militaire ceremonies en geeft concerten.",
+        {"name": "Fanfare Bereden Wapens", "role": "Dirigent sinds oktober 2022",
+         "text": [
+             "De Fanfare Bereden Wapens is een van de twee regimentsfanfares van de Koninklijke Landmacht. De 22 musici verzorgen de muziek bij militair ceremonieel, van beëdigingen en herdenkingen tot Prinsjesdag. Jos Zegers is er dirigent, met de rang van ritmeester.",
+             "Daarnaast geeft het orkest concerten in de regio's rond de landmachtkazernes en speelt het op taptoes in binnen- en buitenland. Het repertoire loopt van marsen en koralen tot jazz, pop en filmmuziek. Op concerten voor veteranen vertelt de fanfare met muziek hun verhaal. Bijzonder zijn de optredens op de fiets, in de traditie van het Korps Wielrijders.",
+             "De fanfare ontstond na de bezuinigingen van 1992 en 2012, waarbij de vier fanfares van de landmacht verdwenen: de Kapel van de Limburgse Jagers, de Genie Kapel en de trompetterkorpsen van de cavalerie en de artillerie. Met de 21 musici die overbleven werd de Fanfare Bereden Wapens gevormd, die hun tradities voortzet. Binnen het orkest spelen ook een koperkwintet en een combo.",
+         ],
          "photo": "fbw", "alt": "Jos Zegers dirigeert in militair tenue, in zijlicht tegen een donkere achtergrond."},
-        {"name": "Conservatorium Maastricht", "role": "Hoofdvakdocent HaFaBra-directie sinds 2022",
-         "text": "De opleiding voor dirigenten van harmonie, fanfare en brassband aan Conservatorium Maastricht, onderdeel van Zuyd Hogeschool.",
+        {"name": "Conservatorium Maastricht", "role": "Hoofdvakdocent HaFaBra-directie sinds september 2022",
+         "text": [
+             "Aan Conservatorium Maastricht, onderdeel van Zuyd Hogeschool, leidt Jos Zegers dirigenten op voor harmonie, fanfare en brassband, tot en met het masterniveau. Zijn studenten komen uit Nederland en daarbuiten.",
+             "De hoofdvaklessen zijn maatwerk: slagtechniek, partituurstudie en vooral de repetitie zelf. Studenten staan zo vaak mogelijk voor een echt orkest. In klasconcerten dirigeren de masterstudenten het blaasorkest van het conservatorium, onder zijn begeleiding.",
+         ],
          "link": ("#onderwijs", "Meer over het onderwijs")},
         {"name": "Kerkraads Symfonie Orkest", "role": "Chef-dirigent sinds 2023", "cls": "is-wide",
-         "text": "Symfonieorkest uit Kerkrade met bijna zeventig musici, amateurs en professionals samen. Het orkest speelt vaak in Parkstad Limburg Theaters. De nieuwjaars- en carnavalsconcerten zijn daar elk jaar uitverkocht.",
+         "text": [
+             "Het Kerkraads Symfonie Orkest is een symfonieorkest uit Kerkrade met bijna zeventig musici: amateurs en professionals die samen op hoog niveau spelen. Het orkest is vaste gast in Parkstad Limburg Theaters.",
+             "De nieuwjaars- en carnavalsconcerten zijn er elk jaar uitverkocht. Daarnaast speelt het orkest themaconcerten, zoals een benefietavond voor UNICEF. Als chef-dirigent stelt Jos Zegers de programma's samen: klassiek repertoire naast lichtere muziek, vaak met solisten.",
+         ],
          "photo": "kso", "alt": "Applaus na een concert van het Kerkraads Symfonie Orkest. Jos Zegers staat rechts, naast de solist met bloemen.",
          "caption": "Slotapplaus met het Kerkraads Symfonie Orkest"},
         {"name": "Philharmonie Sittard", "role": "Dirigent sinds 2022",
-         "text": "Harmonieorkest uit Sittard, met een gevarieerd repertoire voor blaasorkest: van originele werken tot bewerkingen."},
+         "text": [
+             "Philharmonie Sittard begon in 1887 met twaalf muzikanten. Inmiddels is het een groot harmonieorkest van meer dan 75 musici, dat speelt op het hoogste niveau.",
+             "Het orkest is het hart van een muziekvereniging met bijna 250 leden, vier orkesten, een slagwerkensemble en een eigen opleiding voor nieuwe muzikanten. Thuisbasis is het Phillokaal, een voormalige balzaal in Sittard. Het motto stamt uit de begintijd: 'Ons zal de vriendschap steeds verbinden, de kunst in ons vereerders vinden.'",
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (1983) begon op zijn achtste met hobo. Inmiddels staat hij voor symfonieorkest, militaire fanfare en harmonie, en leidt hij aan Conservatorium Maastricht dirigenten op.",
         "early": [
             "Vanaf 2001 studeerde hij hobo aan Conservatorium Maastricht, naast een studie Business Economics aan de Universiteit Maastricht. In 2006 studeerde hij in Maastricht met onderscheiding af. Daarna ging hij naar het Koninklijk Conservatorium in Den Haag, voor hobo bij Hans Roerade, solohoboïst van het Residentie Orkest, en voor HaFaBra-directie. Die laatste opleiding rondde hij in 2011 cum laude af.",
-            "In 2009 haalde hij als jongste deelnemer de halve finale van de internationale dirigentenwedstrijd van het World Music Contest in Kerkrade. In 2015 won hij de internationale dirigentenwedstrijd Con Brio in Innsbruck, opnieuw als jongste deelnemer.",
+            "Sinds 2007 dirigeert hij orkesten, en hij werkt geregeld als repetitor. In 2009 haalde hij als jongste deelnemer de halve finale van de internationale dirigentenwedstrijd van het World Music Contest in Kerkrade. In 2015 won hij de internationale dirigentenwedstrijd Con Brio in Innsbruck, opnieuw als jongste deelnemer.",
         ],
         "munich_title": "München, 2016–2022",
         "munich": [
@@ -91,7 +108,8 @@ LANGS["nl"] = {
     "maestro": {
         "lead": "Maestro is een podcast over dirigeren, die Jos Zegers maakt met dirigent Sander Teepen.",
         "text": [
-            "Twee dirigenten praten met elkaar en met gasten over het vak: repeteren, programmeren, concoursen en de wisselwerking tussen amateurs en beroepsmusici. Sinds februari 2026 verschijnen er regelmatig nieuwe afleveringen. Gasten waren onder anderen Dominic Seldis, Johan de Meij, Ab Nieuwdorp en Louis Buskens.",
+            "In elke aflevering praten ze met elkaar of met een gast over het vak: hoe je een repetitie opbouwt, hoe je een programma samenstelt, wat een concours van een orkest vraagt en wat amateurs en beroepsmusici van elkaar kunnen leren.",
+            "Het eerste seizoen begon in februari 2026, het tweede in september. Onderwerpen waren onder meer de vraag hoe je dirigent wordt, het World Music Contest in Kerkrade en de Nationale Taptoe. Gasten waren onder anderen Dominic Seldis, Johan de Meij, Ab Nieuwdorp en Louis Buskens.",
         ],
         "invite": "Luister de afleveringen terug en volg Maestro, dan mis je geen nieuwe aflevering.",
         "links": [
@@ -104,7 +122,7 @@ LANGS["nl"] = {
     },
     "projects": [
         {"name": "Pixie Dust", "meta": "Elektronische muziek",
-         "text": "Onder de naam Pixie Dust produceert hij jazz-hop. De nummers zijn samen meer dan vijftig miljoen keer gestreamd. Live trad hij onder meer op tijdens het WMC 2022 in Kerkrade.",
+         "text": "Onder de naam Pixie Dust produceert hij jazz-hop: instrumentale muziek met jazzharmonieën op hiphopritmes. De nummers zijn samen meer dan vijftig miljoen keer gestreamd. Live trad hij onder meer op tijdens het WMC 2022 in Kerkrade.",
          "link": (PIXIE, "Pixie Dust op Spotify"),
          "photo": "pixie", "alt": "Jos Zegers achter keyboard en computer in de studio, met een trompettist op de achtergrond."},
         {"name": "Mit d'r kop in de wolke", "meta": "Musical, 2026",
@@ -118,7 +136,13 @@ LANGS["nl"] = {
         "bands": BANDS,
     },
     "contact": {
-        "lead": "Voor concerten, gastdirecties, coaching en jurywerk.",
+        "lead": "Voor concerten, gastdirecties, coaching en jurywerk. Kies hieronder waar je vraag over gaat; je mailprogramma opent dan met het juiste onderwerp.",
+        "options": [
+            ("Concert of gastdirectie", "Aanvraag concert of gastdirectie"),
+            ("Coaching", "Aanvraag coaching"),
+            ("Jurywerk", "Aanvraag jurywerk"),
+            ("Iets anders", "Vraag via joszegers.nl"),
+        ],
         "alt": "Zwart-witfoto van Jos Zegers en profil, de baton geheven.",
     },
 }
@@ -130,30 +154,45 @@ LANGS["en"] = {
     "job": "Conductor",
     "title": "Jos Zegers, conductor",
     "description": "Jos Zegers is conductor of the Fanfare Bereden Wapens of the Royal Netherlands Army and principal lecturer in wind band conducting at Conservatorium Maastricht. He is also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
-    "ui": {"skip": "Skip to content", "menu": "Menu", "nav": "Main menu", "dark": "Dark mode", "intro": "Introduction"},
+    "ui": {"skip": "Skip to content", "menu": "Menu", "nav": "Main menu", "dark": "Night mode on", "light": "Night mode off",
+           "night": "Night", "day": "Day", "keys": "Tip: type a letter (A–G) to jump to that section, like a rehearsal letter in a score.",
+           "intro": "Introduction"},
     "sections": [("positions", "Positions"), ("biography", "Biography"), ("teaching", "Teaching"), ("maestro", "Maestro"),
                  ("projects", "Projects"), ("alongside", "Alongside"), ("contact", "Contact")],
     "lead": "Conductor of the Fanfare Bereden Wapens and principal lecturer in wind band conducting at Conservatorium Maastricht. Also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
     "hero_alt": "Jos Zegers conducting a symphony orchestra.",
     "positions": [
-        {"name": "Fanfare Bereden Wapens", "role": "Conductor since 2022",
-         "text": "Professional fanfare band of the Royal Netherlands Army. The band performs at military ceremonies and gives concerts.",
+        {"name": "Fanfare Bereden Wapens", "role": "Conductor since October 2022",
+         "text": [
+             "The Fanfare Bereden Wapens is one of the two regimental fanfare bands of the Royal Netherlands Army. Its 22 musicians provide the music for military ceremonies, from swearing-in ceremonies and commemorations to Prinsjesdag, the state opening of the Dutch parliament. Jos Zegers conducts the band with the rank of ritmeester (captain).",
+             "The band also gives concerts in the regions around army barracks and plays at military tattoos in the Netherlands and abroad. Its repertoire ranges from marches and chorales to jazz, pop and film music. At concerts for veterans, the band tells their story in music. It also performs on bicycles, in the tradition of the Korps Wielrijders, the army's former cyclist corps.",
+             "The band was formed after the budget cuts of 1992 and 2012, which ended the army's four fanfare bands: the band of the Limburgse Jagers, the Engineers' band and the trumpet corps of the cavalry and the artillery. The 21 musicians who remained formed the Fanfare Bereden Wapens, which carries on their traditions. Within the band, a brass quintet and a combo also perform.",
+         ],
          "photo": "fbw", "alt": "Jos Zegers conducting in military uniform, side-lit against a dark background."},
-        {"name": "Conservatorium Maastricht", "role": "Principal lecturer in wind band conducting since 2022",
-         "text": "The training programme for conductors of wind orchestras, fanfare bands and brass bands at Conservatorium Maastricht, part of Zuyd University of Applied Sciences.",
+        {"name": "Conservatorium Maastricht", "role": "Principal lecturer in wind band conducting since September 2022",
+         "text": [
+             "At Conservatorium Maastricht, part of Zuyd University of Applied Sciences, Jos Zegers trains conductors for wind orchestra, fanfare band and brass band, up to master's level. His students come from the Netherlands and abroad.",
+             "Principal study lessons are tailored to each student: baton technique, score study and above all the rehearsal itself. Students stand in front of a real orchestra as often as possible. In class concerts, the master's students conduct the conservatoire's wind orchestra under his supervision.",
+         ],
          "link": ("#teaching", "More about teaching")},
         {"name": "Kerkraads Symfonie Orkest", "role": "Chief conductor since 2023", "cls": "is-wide",
-         "text": "A symphony orchestra from Kerkrade with nearly seventy musicians, amateurs and professionals together. It performs regularly at Parkstad Limburg Theaters, where its New Year and carnival concerts sell out every year.",
+         "text": [
+             "The Kerkraads Symfonie Orkest is a symphony orchestra from Kerkrade with nearly seventy musicians: amateurs and professionals playing together at a high level. The orchestra is a regular guest at Parkstad Limburg Theaters.",
+             "Its New Year and carnival concerts sell out every year. The orchestra also gives themed concerts, such as a benefit evening for UNICEF. As chief conductor, Jos Zegers puts the programmes together: classical repertoire alongside lighter music, often with soloists.",
+         ],
          "photo": "kso", "alt": "Applause after a concert by the Kerkraads Symfonie Orkest. Jos Zegers stands on the right, next to the soloist holding flowers.",
          "caption": "Final applause with the Kerkraads Symfonie Orkest"},
         {"name": "Philharmonie Sittard", "role": "Conductor since 2022",
-         "text": "A wind orchestra from Sittard with a varied repertoire, from original works for wind band to arrangements."},
+         "text": [
+             "Philharmonie Sittard started in 1887 with twelve musicians. Today it is a large wind orchestra of more than 75 musicians, playing at the highest level.",
+             "The orchestra is the heart of a music society with nearly 250 members, four orchestras, a percussion ensemble and its own training programme for new players. Its home is the Phillokaal, a former ballroom in Sittard.",
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (born 1983) took up the oboe at the age of eight. Today he conducts a symphony orchestra, a military fanfare band and a wind orchestra, and trains conductors at Conservatorium Maastricht.",
         "early": [
             "From 2001 he studied oboe at Conservatorium Maastricht alongside a degree in Business Economics at Maastricht University, graduating from the conservatoire with honours in 2006. He then went to the Royal Conservatoire in The Hague to study oboe with Hans Roerade, principal oboe of the Residentie Orkest, and wind band conducting. He completed his conducting studies cum laude in 2011.",
-            "In 2009, as the youngest participant, he reached the semi-finals of the international conducting competition at the World Music Contest in Kerkrade. In 2015 he won the international conducting competition Con Brio in Innsbruck, again as the youngest participant.",
+            "He has been conducting since 2007 and also works regularly as a rehearsal coach. In 2009, as the youngest participant, he reached the semi-finals of the international conducting competition at the World Music Contest in Kerkrade. In 2015 he won the international conducting competition Con Brio in Innsbruck, again as the youngest participant.",
         ],
         "munich_title": "Munich, 2016–2022",
         "munich": [
@@ -193,7 +232,8 @@ LANGS["en"] = {
     "maestro": {
         "lead": "Maestro is a Dutch-language podcast about conducting, made by Jos Zegers and conductor Sander Teepen.",
         "text": [
-            "Two conductors talk with each other and with guests about the craft: rehearsing, programming, competitions and the interplay between amateur and professional musicians. New episodes have appeared regularly since February 2026. Guests have included Dominic Seldis, Johan de Meij, Ab Nieuwdorp and Louis Buskens.",
+            "In each episode they talk with each other or with a guest about the craft: how to build a rehearsal, how to put a programme together, what a competition asks of an orchestra and what amateur and professional musicians can learn from each other.",
+            "The first season started in February 2026, the second in September. Topics have included how to become a conductor, the World Music Contest in Kerkrade and the Nationale Taptoe. Guests have included Dominic Seldis, Johan de Meij, Ab Nieuwdorp and Louis Buskens.",
         ],
         "invite": "Listen to past episodes and follow Maestro so you don't miss a new one.",
         "links": [
@@ -206,7 +246,7 @@ LANGS["en"] = {
     },
     "projects": [
         {"name": "Pixie Dust", "meta": "Electronic music",
-         "text": "Under the name Pixie Dust he produces jazz-hop. His tracks have been streamed more than fifty million times. He has performed live at, among others, WMC 2022 in Kerkrade.",
+         "text": "Under the name Pixie Dust he produces jazz-hop: instrumental music with jazz harmonies over hip-hop beats. His tracks have been streamed more than fifty million times. He has performed live at, among others, WMC 2022 in Kerkrade.",
          "link": (PIXIE, "Pixie Dust on Spotify"),
          "photo": "pixie", "alt": "Jos Zegers at the keyboard and computer in the studio, with a trumpeter in the background."},
         {"name": "Mit d'r kop in de wolke", "meta": "Musical, 2026",
@@ -220,7 +260,13 @@ LANGS["en"] = {
         "bands": BANDS,
     },
     "contact": {
-        "lead": "For concerts, guest conducting, coaching and adjudication.",
+        "lead": "For concerts, guest conducting, coaching and adjudication. Choose what your question is about; your email program opens with the right subject.",
+        "options": [
+            ("Concert or guest conducting", "Request: concert or guest conducting"),
+            ("Coaching", "Request: coaching"),
+            ("Adjudication", "Request: adjudication"),
+            ("Something else", "Question via joszegers.nl"),
+        ],
         "alt": "Black-and-white photo of Jos Zegers in profile, baton raised.",
     },
 }
@@ -232,30 +278,45 @@ LANGS["de"] = {
     "job": "Dirigent",
     "title": "Jos Zegers, Dirigent",
     "description": "Jos Zegers ist Dirigent der Fanfare Bereden Wapens des Königlich Niederländischen Heeres und Hauptfachlehrer für Blasorchesterdirigieren am Conservatorium Maastricht. Außerdem ist er Chefdirigent des Kerkraads Symfonie Orkest und Dirigent der Philharmonie Sittard.",
-    "ui": {"skip": "Zum Inhalt", "menu": "Menü", "nav": "Hauptmenü", "dark": "Dunkle Ansicht", "intro": "Einleitung"},
+    "ui": {"skip": "Zum Inhalt", "menu": "Menü", "nav": "Hauptmenü", "dark": "Nachtmodus an", "light": "Nachtmodus aus",
+           "night": "Nacht", "day": "Tag", "keys": "Tipp: Tippen Sie einen Buchstaben (A–G), um zu diesem Abschnitt zu springen, wie zu einem Studierbuchstaben in der Partitur.",
+           "intro": "Einleitung"},
     "sections": [("positionen", "Positionen"), ("biografie", "Biografie"), ("unterricht", "Unterricht"), ("maestro", "Maestro"),
                  ("projekte", "Projekte"), ("gemeinsam", "Gemeinsam"), ("kontakt", "Kontakt")],
     "lead": "Dirigent der Fanfare Bereden Wapens und Hauptfachlehrer für Blasorchesterdirigieren am Conservatorium Maastricht. Außerdem Chefdirigent des Kerkraads Symfonie Orkest und Dirigent der Philharmonie Sittard.",
     "hero_alt": "Jos Zegers dirigiert ein Sinfonieorchester.",
     "positions": [
-        {"name": "Fanfare Bereden Wapens", "role": "Dirigent seit 2022",
-         "text": "Professionelle Fanfare des Königlich Niederländischen Heeres. Das Orchester spielt bei militärischen Zeremonien und gibt Konzerte.",
+        {"name": "Fanfare Bereden Wapens", "role": "Dirigent seit Oktober 2022",
+         "text": [
+             "Die Fanfare Bereden Wapens ist eine der beiden Regimentsfanfaren des Königlich Niederländischen Heeres. Ihre 22 Musikerinnen und Musiker gestalten die Musik bei militärischen Zeremonien, von Vereidigungen und Gedenkfeiern bis zum Prinsjesdag, der Eröffnung des niederländischen Parlamentsjahres. Jos Zegers leitet das Orchester im Rang eines Rittmeisters.",
+             "Außerdem gibt das Orchester Konzerte in den Regionen rund um die Kasernen des Heeres und spielt bei Tattoos im In- und Ausland. Das Repertoire reicht von Märschen und Chorälen bis zu Jazz, Pop und Filmmusik. Bei Konzerten für Veteranen erzählt die Fanfare deren Geschichte mit Musik. Besonders sind die Auftritte auf dem Fahrrad, in der Tradition des früheren Radfahrerkorps (Korps Wielrijders).",
+             "Die Fanfare entstand nach den Sparrunden von 1992 und 2012, mit denen die vier Fanfaren des Heeres aufgelöst wurden: die Kapelle der Limburgse Jagers, die Pionierkapelle und die Trompeterkorps der Kavallerie und der Artillerie. Aus den 21 verbliebenen Musikern wurde die Fanfare Bereden Wapens gebildet, die deren Traditionen fortführt. Innerhalb des Orchesters spielen auch ein Blechbläserquintett und eine Combo.",
+         ],
          "photo": "fbw", "alt": "Jos Zegers dirigiert in Uniform, im Seitenlicht vor dunklem Hintergrund."},
-        {"name": "Conservatorium Maastricht", "role": "Hauptfachlehrer für Blasorchesterdirigieren seit 2022",
-         "text": "Die Dirigierausbildung für Blasorchester, Fanfare und Brass Band am Conservatorium Maastricht, Teil der Zuyd Hogeschool.",
+        {"name": "Conservatorium Maastricht", "role": "Hauptfachlehrer für Blasorchesterdirigieren seit September 2022",
+         "text": [
+             "Am Conservatorium Maastricht, Teil der Zuyd Hogeschool, bildet Jos Zegers Dirigentinnen und Dirigenten für Blasorchester, Fanfare und Brass Band aus, bis zum Masterniveau. Seine Studierenden kommen aus den Niederlanden und dem Ausland.",
+             "Der Hauptfachunterricht ist individuell: Schlagtechnik, Partiturstudium und vor allem die Probe selbst. Die Studierenden stehen so oft wie möglich vor einem echten Orchester. In Klassenkonzerten dirigieren die Masterstudierenden das Blasorchester des Konservatoriums unter seiner Anleitung.",
+         ],
          "link": ("#unterricht", "Mehr zum Unterricht")},
         {"name": "Kerkraads Symfonie Orkest", "role": "Chefdirigent seit 2023", "cls": "is-wide",
-         "text": "Sinfonieorchester aus Kerkrade mit knapp siebzig Musikerinnen und Musikern, Amateure und Profis gemeinsam. Das Orchester spielt regelmäßig in den Parkstad Limburg Theaters. Die Neujahrs- und Karnevalskonzerte sind dort jedes Jahr ausverkauft.",
+         "text": [
+             "Das Kerkraads Symfonie Orkest ist ein Sinfonieorchester aus Kerkrade mit knapp siebzig Musikerinnen und Musikern: Amateure und Profis, die gemeinsam auf hohem Niveau spielen. Das Orchester ist regelmäßig zu Gast in den Parkstad Limburg Theaters.",
+             "Die Neujahrs- und Karnevalskonzerte sind dort jedes Jahr ausverkauft. Daneben spielt das Orchester Themenkonzerte, etwa einen Benefizabend für UNICEF. Als Chefdirigent stellt Jos Zegers die Programme zusammen: klassisches Repertoire neben leichterer Musik, oft mit Solisten.",
+         ],
          "photo": "kso", "alt": "Applaus nach einem Konzert des Kerkraads Symfonie Orkest. Jos Zegers steht rechts neben der Solistin mit Blumen.",
          "caption": "Schlussapplaus mit dem Kerkraads Symfonie Orkest"},
         {"name": "Philharmonie Sittard", "role": "Dirigent seit 2022",
-         "text": "Blasorchester aus Sittard mit einem vielseitigen Repertoire, von Originalwerken bis zu Bearbeitungen."},
+         "text": [
+             "Die Philharmonie Sittard begann 1887 mit zwölf Musikern. Heute ist sie ein großes Blasorchester mit mehr als 75 Musikerinnen und Musikern, das auf höchstem Niveau spielt.",
+             "Das Orchester ist das Herz eines Musikvereins mit fast 250 Mitgliedern, vier Orchestern, einem Schlagzeugensemble und einer eigenen Ausbildung für neue Musiker. Zuhause ist das Phillokaal, ein ehemaliger Ballsaal in Sittard.",
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (geb. 1983) begann mit acht Jahren Oboe zu spielen. Heute dirigiert er ein Sinfonieorchester, eine Militärfanfare und ein Blasorchester und bildet am Conservatorium Maastricht Dirigentinnen und Dirigenten aus.",
         "early": [
             "Ab 2001 studierte er Oboe am Conservatorium Maastricht, parallel zu einem Studium der Business Economics an der Universität Maastricht. 2006 schloss er in Maastricht mit Auszeichnung ab. Danach ging er an das Königliche Konservatorium Den Haag, wo er Oboe bei Hans Roerade, Solooboist des Residentie Orkest, und Blasorchesterdirigieren studierte. Das Dirigierstudium schloss er 2011 mit Auszeichnung (cum laude) ab.",
-            "2009 erreichte er als jüngster Teilnehmer das Halbfinale des internationalen Dirigierwettbewerbs beim World Music Contest in Kerkrade. 2015 gewann er den internationalen Dirigierwettbewerb Con Brio in Innsbruck, erneut als jüngster Teilnehmer.",
+            "Seit 2007 dirigiert er Orchester und arbeitet regelmäßig als Probenleiter. 2009 erreichte er als jüngster Teilnehmer das Halbfinale des internationalen Dirigierwettbewerbs beim World Music Contest in Kerkrade. 2015 gewann er den internationalen Dirigierwettbewerb Con Brio in Innsbruck, erneut als jüngster Teilnehmer.",
         ],
         "munich_title": "München, 2016–2022",
         "munich": [
@@ -295,7 +356,8 @@ LANGS["de"] = {
     "maestro": {
         "lead": "Maestro ist ein niederländischsprachiger Podcast über das Dirigieren, den Jos Zegers mit dem Dirigenten Sander Teepen macht.",
         "text": [
-            "Zwei Dirigenten sprechen miteinander und mit Gästen über das Handwerk: Proben, Programmgestaltung, Wettbewerbe und das Zusammenspiel von Amateuren und Berufsmusikern. Seit Februar 2026 erscheinen regelmäßig neue Folgen. Zu Gast waren unter anderem Dominic Seldis, Johan de Meij, Ab Nieuwdorp und Louis Buskens.",
+            "In jeder Folge sprechen die beiden miteinander oder mit einem Gast über das Handwerk: wie man eine Probe aufbaut, wie man ein Programm zusammenstellt, was ein Wettbewerb von einem Orchester verlangt und was Amateure und Berufsmusiker voneinander lernen können.",
+            "Die erste Staffel begann im Februar 2026, die zweite im September. Themen waren unter anderem der Weg zum Dirigentenberuf, der World Music Contest in Kerkrade und die Nationale Taptoe. Zu Gast waren unter anderem Dominic Seldis, Johan de Meij, Ab Nieuwdorp und Louis Buskens.",
         ],
         "invite": "Hören Sie die bisherigen Folgen und folgen Sie Maestro, damit Sie keine neue Folge verpassen.",
         "links": [
@@ -308,7 +370,7 @@ LANGS["de"] = {
     },
     "projects": [
         {"name": "Pixie Dust", "meta": "Elektronische Musik",
-         "text": "Unter dem Namen Pixie Dust produziert er Jazz-Hop. Seine Tracks wurden zusammen mehr als fünfzig Millionen Mal gestreamt. Live trat er unter anderem beim WMC 2022 in Kerkrade auf.",
+         "text": "Unter dem Namen Pixie Dust produziert er Jazz-Hop: instrumentale Musik mit Jazzharmonien über Hip-Hop-Beats. Seine Tracks wurden zusammen mehr als fünfzig Millionen Mal gestreamt. Live trat er unter anderem beim WMC 2022 in Kerkrade auf.",
          "link": (PIXIE, "Pixie Dust auf Spotify"),
          "photo": "pixie", "alt": "Jos Zegers an Keyboard und Computer im Studio, im Hintergrund ein Trompeter."},
         {"name": "Mit d'r kop in de wolke", "meta": "Musical, 2026",
@@ -322,7 +384,13 @@ LANGS["de"] = {
         "bands": BANDS,
     },
     "contact": {
-        "lead": "Für Konzerte, Gastdirigate, Coaching und Jurytätigkeit.",
+        "lead": "Für Konzerte, Gastdirigate, Coaching und Jurytätigkeit. Wählen Sie, worum es geht; Ihr E-Mail-Programm öffnet sich mit dem passenden Betreff.",
+        "options": [
+            ("Konzert oder Gastdirigat", "Anfrage: Konzert oder Gastdirigat"),
+            ("Coaching", "Anfrage: Coaching"),
+            ("Jurytätigkeit", "Anfrage: Jurytätigkeit"),
+            ("Etwas anderes", "Frage über joszegers.nl"),
+        ],
         "alt": "Schwarzweißfoto von Jos Zegers im Profil, den Taktstock erhoben.",
     },
 }

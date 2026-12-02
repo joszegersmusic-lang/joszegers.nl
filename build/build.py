@@ -4,6 +4,7 @@ Gebruik:  python3 build/build.py
 Teksten staan per taal in build/content.py.
 """
 import html
+from urllib.parse import quote
 import json
 import os
 import sys
@@ -74,8 +75,7 @@ def build(code):
           <li{cls}>
             <div class="prose">
               <h3>{e["name"]}</h3>
-              <p class="meta">{e["role"]}</p>
-              <p>{e["text"]}</p>{more}
+              <p class="meta">{e["role"]}</p>{paras(e["text"], "              ")}{more}
             </div>{fig}
           </li>''')
     s_a = f'\n        <ul class="ensembles">{"".join(rows)}\n        </ul>'
@@ -160,10 +160,16 @@ def build(code):
 
     # G: contact
     c = t["contact"]
+    # Het contactadres staat niet in dit script: CONTACT_ADRES wordt na het bouwen ingevuld.
+    asks = "".join(
+        f'\n            <li><a href="mailto:CONTACT_ADRES?subject={quote(subj)}">{label}</a></li>'
+        for label, subj in c["options"])
     s_g = f'''
         <div>
           <p class="lead">{c["lead"]}</p>
-          <a class="contact__mail" href="mailto:joszegersmusic@gmail.com">joszegersmusic<wbr>@gmail.com</a>
+          <ul class="ask">{asks}
+          </ul>
+          <a class="contact__mail" href="mailto:CONTACT_ADRES">CONTACT_ADRES</a>
           <p><a href="https://www.linkedin.com/in/joszegers" rel="noopener">LinkedIn</a></p>
         </div>
         {photo("zw", c["alt"])}'''
@@ -183,7 +189,7 @@ def build(code):
 
     ld = {
         "@context": "https://schema.org", "@type": "Person", "name": "Jos Zegers",
-        "jobTitle": t["job"], "url": SITE + path, "email": "mailto:joszegersmusic@gmail.com",
+        "jobTitle": t["job"], "url": SITE + path,
         "sameAs": ["https://www.linkedin.com/in/joszegers"],
         "worksFor": [
             {"@type": "MusicGroup", "name": "Fanfare Bereden Wapens"},
@@ -233,8 +239,10 @@ def build(code):
     <div class="tools">
       <ul class="langs">{"".join(langs)}
       </ul>
-      <button class="theme" type="button" aria-pressed="false" aria-label="{t["ui"]["dark"]}">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      <button class="theme" type="button" aria-pressed="false" data-on="{t["ui"]["dark"]}" data-off="{t["ui"]["light"]}" data-night="{t["ui"]["night"]}" data-day="{t["ui"]["day"]}">
+        <svg class="theme__moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.9 1.6A6.6 6.6 0 1 0 14.4 11 5.4 5.4 0 0 1 10.9 1.6z" fill="currentColor"/></svg>
+        <svg class="theme__sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></g></svg>
+        <span class="theme__label">{t["ui"]["night"]}</span>
       </button>
     </div>
   </header>
@@ -266,6 +274,19 @@ def build(code):
     print("geschreven:", os.path.relpath(out, ROOT))
 
 
+def extras():
+    urls = "".join(
+        f"\n  <url><loc>{SITE}{LANGS[c]['path']}</loc>"
+        + "".join(f'<xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{LANGS[o]["path"]}"/>' for o in LANGS)
+        + "</url>" for c in LANGS)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + "\n</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print("geschreven: sitemap.xml, robots.txt")
+
+
 if __name__ == "__main__":
     for code in LANGS:
         build(code)
+    extras()

@@ -17,9 +17,11 @@
   function syncThemeButton() {
     if (!themeButton) return;
     var dark = currentTheme() === "dark";
+    var d = themeButton.dataset;
     themeButton.setAttribute("aria-pressed", dark ? "true" : "false");
-    themeButton.setAttribute("aria-label", dark ? labels.light : labels.dark);
-    themeButton.title = dark ? labels.light : labels.dark;
+    themeButton.setAttribute("aria-label", dark ? (d.off || labels.light) : (d.on || labels.dark));
+    var label = themeButton.querySelector(".theme__label");
+    if (label) label.textContent = dark ? (d.day || "") : (d.night || "");
   }
   if (themeButton) {
     themeButton.addEventListener("click", function () {

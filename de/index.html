@@ -23,7 +23,7 @@
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jos Zegers", "jobTitle": "Dirigent", "url": "https://www.joszegers.nl/de/", "email": "mailto:joszegersmusic@gmail.com", "sameAs": ["https://www.linkedin.com/in/joszegers"], "worksFor": [{"@type": "MusicGroup", "name": "Fanfare Bereden Wapens"}, {"@type": "CollegeOrUniversity", "name": "Conservatorium Maastricht"}, {"@type": "MusicGroup", "name": "Kerkraads Symfonie Orkest"}, {"@type": "MusicGroup", "name": "Philharmonie Sittard"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jos Zegers", "jobTitle": "Dirigent", "url": "https://www.joszegers.nl/de/", "sameAs": ["https://www.linkedin.com/in/joszegers"], "worksFor": [{"@type": "MusicGroup", "name": "Fanfare Bereden Wapens"}, {"@type": "CollegeOrUniversity", "name": "Conservatorium Maastricht"}, {"@type": "MusicGroup", "name": "Kerkraads Symfonie Orkest"}, {"@type": "MusicGroup", "name": "Philharmonie Sittard"}]}</script>
 </head>
 <body>
   <a class="skip" href="#inhoud">Zum Inhalt</a>
@@ -48,8 +48,10 @@
         <li><a href="/en/" lang="en" hreflang="en" title="English">EN</a></li>
         <li><a href="/de/" lang="de" aria-current="page" title="Deutsch">DE</a></li>
       </ul>
-      <button class="theme" type="button" aria-pressed="false" aria-label="Dunkle Ansicht">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      <button class="theme" type="button" aria-pressed="false" data-on="Nachtmodus an" data-off="Nachtmodus aus" data-night="Nacht" data-day="Tag">
+        <svg class="theme__moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.9 1.6A6.6 6.6 0 1 0 14.4 11 5.4 5.4 0 0 1 10.9 1.6z" fill="currentColor"/></svg>
+        <svg class="theme__sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></g></svg>
+        <span class="theme__label">Nacht</span>
       </button>
     </div>
   </header>
@@ -73,8 +75,10 @@
           <li>
             <div class="prose">
               <h3>Fanfare Bereden Wapens</h3>
-              <p class="meta">Dirigent seit 2022</p>
-              <p>Professionelle Fanfare des Königlich Niederländischen Heeres. Das Orchester spielt bei militärischen Zeremonien und gibt Konzerte.</p>
+              <p class="meta">Dirigent seit Oktober 2022</p>
+              <p>Die Fanfare Bereden Wapens ist eine der beiden Regimentsfanfaren des Königlich Niederländischen Heeres. Ihre 22 Musikerinnen und Musiker gestalten die Musik bei militärischen Zeremonien, von Vereidigungen und Gedenkfeiern bis zum Prinsjesdag, der Eröffnung des niederländischen Parlamentsjahres. Jos Zegers leitet das Orchester im Rang eines Rittmeisters.</p>
+              <p>Außerdem gibt das Orchester Konzerte in den Regionen rund um die Kasernen des Heeres und spielt bei Tattoos im In- und Ausland. Das Repertoire reicht von Märschen und Chorälen bis zu Jazz, Pop und Filmmusik. Bei Konzerten für Veteranen erzählt die Fanfare deren Geschichte mit Musik. Besonders sind die Auftritte auf dem Fahrrad, in der Tradition des früheren Radfahrerkorps (Korps Wielrijders).</p>
+              <p>Die Fanfare entstand nach den Sparrunden von 1992 und 2012, mit denen die vier Fanfaren des Heeres aufgelöst wurden: die Kapelle der Limburgse Jagers, die Pionierkapelle und die Trompeterkorps der Kavallerie und der Artillerie. Aus den 21 verbliebenen Musikern wurde die Fanfare Bereden Wapens gebildet, die deren Traditionen fortführt. Innerhalb des Orchesters spielen auch ein Blechbläserquintett und eine Combo.</p>
             </div>
             <figure>
               <img src="/img/fbw-dirigeren-700.webp" srcset="/img/fbw-dirigeren-700.webp 700w, /img/fbw-dirigeren-1170.webp 1170w" sizes="(max-width: 860px) 100vw, 36vw" width="1170" height="1462" loading="lazy" decoding="async" alt="Jos Zegers dirigiert in Uniform, im Seitenlicht vor dunklem Hintergrund.">
@@ -83,8 +87,9 @@
           <li>
             <div class="prose">
               <h3>Conservatorium Maastricht</h3>
-              <p class="meta">Hauptfachlehrer für Blasorchesterdirigieren seit 2022</p>
-              <p>Die Dirigierausbildung für Blasorchester, Fanfare und Brass Band am Conservatorium Maastricht, Teil der Zuyd Hogeschool.</p>
+              <p class="meta">Hauptfachlehrer für Blasorchesterdirigieren seit September 2022</p>
+              <p>Am Conservatorium Maastricht, Teil der Zuyd Hogeschool, bildet Jos Zegers Dirigentinnen und Dirigenten für Blasorchester, Fanfare und Brass Band aus, bis zum Masterniveau. Seine Studierenden kommen aus den Niederlanden und dem Ausland.</p>
+              <p>Der Hauptfachunterricht ist individuell: Schlagtechnik, Partiturstudium und vor allem die Probe selbst. Die Studierenden stehen so oft wie möglich vor einem echten Orchester. In Klassenkonzerten dirigieren die Masterstudierenden das Blasorchester des Konservatoriums unter seiner Anleitung.</p>
               <p class="more"><a href="#unterricht">Mehr zum Unterricht</a></p>
             </div>
           </li>
@@ -92,7 +97,8 @@
             <div class="prose">
               <h3>Kerkraads Symfonie Orkest</h3>
               <p class="meta">Chefdirigent seit 2023</p>
-              <p>Sinfonieorchester aus Kerkrade mit knapp siebzig Musikerinnen und Musikern, Amateure und Profis gemeinsam. Das Orchester spielt regelmäßig in den Parkstad Limburg Theaters. Die Neujahrs- und Karnevalskonzerte sind dort jedes Jahr ausverkauft.</p>
+              <p>Das Kerkraads Symfonie Orkest ist ein Sinfonieorchester aus Kerkrade mit knapp siebzig Musikerinnen und Musikern: Amateure und Profis, die gemeinsam auf hohem Niveau spielen. Das Orchester ist regelmäßig zu Gast in den Parkstad Limburg Theaters.</p>
+              <p>Die Neujahrs- und Karnevalskonzerte sind dort jedes Jahr ausverkauft. Daneben spielt das Orchester Themenkonzerte, etwa einen Benefizabend für UNICEF. Als Chefdirigent stellt Jos Zegers die Programme zusammen: klassisches Repertoire neben leichterer Musik, oft mit Solisten.</p>
             </div>
             <figure>
               <img src="/img/kso-applaus-800.webp" srcset="/img/kso-applaus-800.webp 800w, /img/kso-applaus-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 36vw" width="1400" height="1230" loading="lazy" decoding="async" alt="Applaus nach einem Konzert des Kerkraads Symfonie Orkest. Jos Zegers steht rechts neben der Solistin mit Blumen.">
@@ -103,7 +109,8 @@
             <div class="prose">
               <h3>Philharmonie Sittard</h3>
               <p class="meta">Dirigent seit 2022</p>
-              <p>Blasorchester aus Sittard mit einem vielseitigen Repertoire, von Originalwerken bis zu Bearbeitungen.</p>
+              <p>Die Philharmonie Sittard begann 1887 mit zwölf Musikern. Heute ist sie ein großes Blasorchester mit mehr als 75 Musikerinnen und Musikern, das auf höchstem Niveau spielt.</p>
+              <p>Das Orchester ist das Herz eines Musikvereins mit fast 250 Mitgliedern, vier Orchestern, einem Schlagzeugensemble und einer eigenen Ausbildung für neue Musiker. Zuhause ist das Phillokaal, ein ehemaliger Ballsaal in Sittard.</p>
             </div>
           </li>
         </ul>
@@ -118,7 +125,7 @@
         <div class="prose">
           <p class="lead">Jos Zegers (geb. 1983) begann mit acht Jahren Oboe zu spielen. Heute dirigiert er ein Sinfonieorchester, eine Militärfanfare und ein Blasorchester und bildet am Conservatorium Maastricht Dirigentinnen und Dirigenten aus.</p>
           <p>Ab 2001 studierte er Oboe am Conservatorium Maastricht, parallel zu einem Studium der Business Economics an der Universität Maastricht. 2006 schloss er in Maastricht mit Auszeichnung ab. Danach ging er an das Königliche Konservatorium Den Haag, wo er Oboe bei Hans Roerade, Solooboist des Residentie Orkest, und Blasorchesterdirigieren studierte. Das Dirigierstudium schloss er 2011 mit Auszeichnung (cum laude) ab.</p>
-          <p>2009 erreichte er als jüngster Teilnehmer das Halbfinale des internationalen Dirigierwettbewerbs beim World Music Contest in Kerkrade. 2015 gewann er den internationalen Dirigierwettbewerb Con Brio in Innsbruck, erneut als jüngster Teilnehmer.</p>
+          <p>Seit 2007 dirigiert er Orchester und arbeitet regelmäßig als Probenleiter. 2009 erreichte er als jüngster Teilnehmer das Halbfinale des internationalen Dirigierwettbewerbs beim World Music Contest in Kerkrade. 2015 gewann er den internationalen Dirigierwettbewerb Con Brio in Innsbruck, erneut als jüngster Teilnehmer.</p>
           <div class="sub">
             <h3>München, 2016–2022</h3>
             <p>Von 2016 bis 2022 war er Chefdirigent des Bundespolizeiorchesters München, eines Berufsorchesters mit 46 Musikerinnen und Musikern. Neben der künstlerischen Leitung war er für das Orchester als Ganzes verantwortlich.</p>
@@ -176,7 +183,8 @@
       <div class="part__body">
         <div class="prose">
           <p class="lead">Maestro ist ein niederländischsprachiger Podcast über das Dirigieren, den Jos Zegers mit dem Dirigenten Sander Teepen macht.</p>
-          <p>Zwei Dirigenten sprechen miteinander und mit Gästen über das Handwerk: Proben, Programmgestaltung, Wettbewerbe und das Zusammenspiel von Amateuren und Berufsmusikern. Seit Februar 2026 erscheinen regelmäßig neue Folgen. Zu Gast waren unter anderem Dominic Seldis, Johan de Meij, Ab Nieuwdorp und Louis Buskens.</p>
+          <p>In jeder Folge sprechen die beiden miteinander oder mit einem Gast über das Handwerk: wie man eine Probe aufbaut, wie man ein Programm zusammenstellt, was ein Wettbewerb von einem Orchester verlangt und was Amateure und Berufsmusiker voneinander lernen können.</p>
+          <p>Die erste Staffel begann im Februar 2026, die zweite im September. Themen waren unter anderem der Weg zum Dirigentenberuf, der World Music Contest in Kerkrade und die Nationale Taptoe. Zu Gast waren unter anderem Dominic Seldis, Johan de Meij, Ab Nieuwdorp und Louis Buskens.</p>
         </div>
         <div class="listen">
           <p class="listen__intro">Hören Sie die bisherigen Folgen und folgen Sie Maestro, damit Sie keine neue Folge verpassen.</p>
@@ -201,7 +209,7 @@
             <div class="prose">
               <h3>Pixie Dust</h3>
               <p class="meta">Elektronische Musik</p>
-              <p>Unter dem Namen Pixie Dust produziert er Jazz-Hop. Seine Tracks wurden zusammen mehr als fünfzig Millionen Mal gestreamt. Live trat er unter anderem beim WMC 2022 in Kerkrade auf.</p>
+              <p>Unter dem Namen Pixie Dust produziert er Jazz-Hop: instrumentale Musik mit Jazzharmonien über Hip-Hop-Beats. Seine Tracks wurden zusammen mehr als fünfzig Millionen Mal gestreamt. Live trat er unter anderem beim WMC 2022 in Kerkrade auf.</p>
               <p class="more"><a href="https://open.spotify.com/artist/0kSqe2dBbt8rg07yfEBnjR" rel="noopener">Pixie Dust auf Spotify</a></p>
             </div>
             <figure>
@@ -277,8 +285,14 @@
       </header>
       <div class="part__body contact">
         <div>
-          <p class="lead">Für Konzerte, Gastdirigate, Coaching und Jurytätigkeit.</p>
-          <a class="contact__mail" href="mailto:joszegersmusic@gmail.com">joszegersmusic<wbr>@gmail.com</a>
+          <p class="lead">Für Konzerte, Gastdirigate, Coaching und Jurytätigkeit. Wählen Sie, worum es geht; Ihr E-Mail-Programm öffnet sich mit dem passenden Betreff.</p>
+          <ul class="ask">
+            <li><a href="mailto:CONTACT_ADRES?subject=Anfrage%3A%20Konzert%20oder%20Gastdirigat">Konzert oder Gastdirigat</a></li>
+            <li><a href="mailto:CONTACT_ADRES?subject=Anfrage%3A%20Coaching">Coaching</a></li>
+            <li><a href="mailto:CONTACT_ADRES?subject=Anfrage%3A%20Juryt%C3%A4tigkeit">Jurytätigkeit</a></li>
+            <li><a href="mailto:CONTACT_ADRES?subject=Frage%20%C3%BCber%20joszegers.nl">Etwas anderes</a></li>
+          </ul>
+          <a class="contact__mail" href="mailto:CONTACT_ADRES">CONTACT_ADRES</a>
           <p><a href="https://www.linkedin.com/in/joszegers" rel="noopener">LinkedIn</a></p>
         </div>
         <figure>
