@@ -22,6 +22,9 @@
     themeButton.setAttribute("aria-label", dark ? (d.off || labels.light) : (d.on || labels.dark));
     var label = themeButton.querySelector(".theme__label");
     if (label) label.textContent = dark ? (d.day || "") : (d.night || "");
+    /* De balk van de browser krijgt dezelfde kleur als de pagina */
+    var paper = getComputedStyle(root).getPropertyValue("--paper").trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = paper; });
   }
   if (themeButton) {
     themeButton.addEventListener("click", function () {
@@ -41,6 +44,8 @@
     menu.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", open ? "true" : "false");
     menuButton.textContent = open ? labels.close : labels.open;
+    if (open) window.scrollTo(0, 0);
+    root.classList.toggle("menu-open", open);
   }
   if (menuButton && menu) {
     menuButton.addEventListener("click", function () {
@@ -62,24 +67,35 @@
   function onScroll() { bar.classList.toggle("is-scrolled", window.scrollY > 8); }
   if (bar) { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
 
-  /* Markeer in het menu welke sectie in beeld is */
-  if ("IntersectionObserver" in window && menu) {
-    var links = {};
-    menu.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var link = links[entry.target.id];
-        if (!link) return;
-        if (entry.isIntersecting) {
-          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll(".part[id]").forEach(function (s) { observer.observe(s); });
+  /* Markeer in het menu en de letterbalk welk onderdeel in beeld is */
+  var strip = document.querySelector(".strip");
+  var navLinks = document.querySelectorAll('.menu a[href^="#"], .strip a[href^="#"]');
+  function mark(id) {
+    navLinks.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
   }
+  var parts = document.querySelectorAll(".part[id]");
+  var bigName = document.querySelector(".opening__name");
+  var waiting = false;
+  function follow() {
+    waiting = false;
+    var line = window.innerHeight * 0.4;
+    var current = "";
+    parts.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+    /* Helemaal onderaan geldt altijd het laatste onderdeel, ook op een hoog scherm */
+    if (parts.length && window.innerHeight + window.scrollY >= root.scrollHeight - 4) current = parts[parts.length - 1].id;
+    mark(current);
+    /* De letterbalk verschijnt zodra de naam uit beeld is */
+    if (strip && bigName) strip.classList.toggle("is-on", bigName.getBoundingClientRect().bottom < 0);
+  }
+  function askFollow() {
+    if (!waiting) { waiting = true; window.requestAnimationFrame(follow); }
+  }
+  window.addEventListener("scroll", askFollow, { passive: true });
+  window.addEventListener("resize", askFollow);
+  follow();
 
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

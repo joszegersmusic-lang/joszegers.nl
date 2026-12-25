@@ -2,3 +2,4 @@
 .claude/
 Archief.zip
 __MACOSX/
+__pycache__/
