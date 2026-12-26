@@ -3,7 +3,7 @@
 Gebruik:  python3 build/build.py
 Teksten staan per taal in build/content.py.
 
-Proefversie met relatieve paden, zonder contactadres:
+Proefversie met relatieve paden:
           python3 build/build.py --proef <map>
 """
 import html
@@ -15,11 +15,11 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import LANGS  # noqa: E402
+from content import CONTACT, LANGS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.joszegers.nl"
-LETTERS = "ABCDEFGH"
+LETTERS = "ABCDEFGHI"
 
 
 def typo(x):
@@ -135,14 +135,14 @@ def build(code, proef=False):
           <div>
             <h3>{o["coach_title"]}</h3>
             <p>{o["coach"]}</p>
-            <p class="more"><a href="#{sec[6][0]}">{o["coach_link"]}</a></p>
+            <p class="more"><a href="#{sec[-1][0]}">{o["coach_link"]}</a></p>
           </div>
         </div>'''
 
     # D: Maestro
     m = t["maestro"]
     links = "".join(
-        f'\n              <li><a href="{u}" rel="noopener"><span class="listen__name">{n}</span> <span class="listen__do">{d}</span></a></li>'
+        f'\n              <li><a href="{u}" rel="noopener" data-goatcounter-click="joszegers-klik-maestro"><span class="listen__name">{n}</span> <span class="listen__do">{d}</span></a></li>'
         for n, d, u in m["links"])
     s_d = f'''
         <p class="lead">{m["lead"]}</p>
@@ -156,14 +156,37 @@ def build(code, proef=False):
           </div>
         </div>'''
 
-    # E: projecten
+    # E: Musicalise
+    u = t["musicalise"]
+    screens = "".join(
+        f'''
+          <img src="/img/musicalise-{n}-360.webp" srcset="/img/musicalise-{n}-360.webp 360w, /img/musicalise-{n}-600.webp 600w" sizes="(max-width: 680px) 42vw, 15rem" width="600" height="1298" alt="{html.escape(a)}" loading="lazy" decoding="async">'''
+        for n, a in zip(("vandaag", "leerpad", "junior"), u["alts"]))
+    s_m = f'''
+        <p class="lead">{u["lead"]}</p>
+        <div class="screens">{screens}
+        </div>
+        <div class="pair">
+          <div>
+            <p>{u["what"]}</p>
+          </div>
+          <div>
+            <p>{u["why"]}</p>
+          </div>
+        </div>
+        <div class="go">
+          <a class="button" href="https://www.musicalise.nl/" rel="noopener" data-goatcounter-click="joszegers-klik-musicalise">{u["button"]}</a>
+          <p>{u["when"]}</p>
+        </div>'''
+
+    # F: projecten
     works = []
     for w in t["projects"]:
         side = ("\n            " + photo(w["photo"], w["alt"])) if w.get("photo") else ""
         works.append(item(w["name"], w["meta"], [w["text"]], w.get("link"), side, "is-land"))
     s_e = f'\n        <ul class="items">{"".join(works)}\n        </ul>'
 
-    # F: samenspel
+    # G: samenspel
     g = t["together"]
     artists = "".join(f"\n            <li>{n}</li>" for n in sorted(g["artists"], key=lambda x: x.lower().replace("é", "e")))
     bands = "".join(f"\n            <li>{n}</li>" for n in g["bands"])
@@ -181,24 +204,23 @@ def build(code, proef=False):
           </ul>
         </div>'''
 
-    # G: contact
+    # H: contact
     c = t["contact"]
-    # Het contactadres staat niet in dit script: CONTACT_ADRES wordt na het bouwen ingevuld.
     asks = "".join(
-        f'\n            <li><a href="mailto:CONTACT_ADRES?subject={quote(subj)}">{label}</a></li>'
+        f'\n            <li><a href="mailto:{CONTACT}?subject={quote(subj)}" data-goatcounter-click="joszegers-klik-contact">{label}</a></li>'
         for label, subj in c["options"])
     s_g = f'''
         <div>
           <p class="lead">{c["lead"]}</p>
           <ul class="ask">{asks}
           </ul>
-          <a class="contact__mail" href="mailto:CONTACT_ADRES">CONTACT_ADRES</a>
+          <a class="contact__mail" href="mailto:{CONTACT}" data-goatcounter-click="joszegers-klik-contact">{CONTACT}</a>
           <p><a href="https://www.linkedin.com/in/joszegers" rel="noopener">LinkedIn</a></p>
         </div>
         {photo("zw", c["alt"])}'''
 
-    bodies = [s_a, s_b, s_c, s_d, s_e, s_f, s_g]
-    classes = ["", "part--bio", "", "part--maestro", "", "part--names", "part--contact"]
+    bodies = [s_a, s_b, s_c, s_d, s_m, s_e, s_f, s_g]
+    classes = ["", "part--bio", "", "part--maestro", "part--musicalise", "", "part--names", "part--contact"]
     sections = "".join(section(i, sid, title, bodies[i], classes[i]) for i, (sid, title) in enumerate(sec))
 
     menu = "".join(f'\n        <li><a href="#{sid}"><span>{LETTERS[i]}</span>{title}</a></li>' for i, (sid, title) in enumerate(sec))
@@ -283,7 +305,7 @@ def build(code, proef=False):
   </main>
 
   <footer class="foot">
-    <p>© <span data-year>2026</span> Jos Zegers</p>
+    <p>© <span data-year>2026</span> Jos Zegers. {t["ui"]["count"]}</p>
     <ul>{foot}
     </ul>
   </footer>
@@ -332,7 +354,6 @@ PROEF_SCRIPT = """  <script>
 
 def proefversie(doel):
     """Losse proefversie: alle bestanden naast elkaar, zonder zoekmachinegegevens."""
-    volgt = {"nl": "Contactadres volgt", "en": "Contact address to follow", "de": "Kontaktadresse folgt"}
     if os.path.isdir(doel):
         shutil.rmtree(doel)
     os.makedirs(doel)
@@ -343,8 +364,6 @@ def proefversie(doel):
         page = build(code, proef=True)
         page = re.sub(r'\n  <(link rel="(canonical|alternate)"|meta property)[^>]*>', "", page)
         page = re.sub(r'\n  <script type="application/ld\+json">.*?</script>', "", page)
-        page = re.sub(r'href="mailto:CONTACT_ADRES[^"]*"', f'href="#{LANGS[code]["sections"][6][0]}"', page)
-        page = page.replace("CONTACT_ADRES", volgt[code])
         page = page.replace('href="/en/"', 'href="en.html"').replace('href="/de/"', 'href="de.html"').replace('href="/"', 'href="index.html"')
         page = re.sub(r'(?<=[" ])/(css|js|img|fonts|favicon)', r"\1", page)
         page = page.replace("</title>", '</title>\n  <meta name="claude:search" content="Proefversie van de website van dirigent Jos Zegers: grote naam in Bodoni, studieletters A tot en met G als menu, nachtmodus en een letterbalk op de telefoon. In Nederlands, Engels en Duits.">', 1)

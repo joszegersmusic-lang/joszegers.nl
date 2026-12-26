@@ -97,6 +97,17 @@
   window.addEventListener("resize", askFollow);
   follow();
 
+  /* Anonieme bezoekerstelling (GoatCounter, zonder cookies), alleen op de echte site.
+     Eigen padnamen, want de tellingen staan in hetzelfde account als musicalise.nl. */
+  if (/(^|\.)joszegers\.nl$/.test(location.hostname)) {
+    window.goatcounter = { path: "/joszegers.nl/" + lang };
+    var counter = document.createElement("script");
+    counter.async = true;
+    counter.src = "/js/count.js";
+    counter.dataset.goatcounter = "https://musicalise.goatcounter.com/count";
+    document.body.appendChild(counter);
+  }
+
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();

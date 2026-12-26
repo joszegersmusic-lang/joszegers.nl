@@ -452,6 +452,48 @@ figcaption {
 .listen a:hover .listen__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .listen a:hover .listen__do { color: var(--band-ink); }
 
+/* Musicalise: drie schermen als noten op een notenbalk */
+.screens {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 13.5rem));
+  justify-content: space-between;
+  align-items: start;
+  margin: 3rem 0 0;
+  padding-bottom: 5rem;
+}
+.screens::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5.5rem);
+  left: 0;
+  right: calc(var(--gutter) * -1);
+  height: calc(6rem + 1px);
+  background: repeating-linear-gradient(to bottom, var(--ink-2) 0 1px, transparent 1px 1.5rem);
+  opacity: 0.55;
+}
+.screens img {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+}
+.screens img:nth-child(1) { top: 5rem; }
+.screens img:nth-child(2) { top: 2.5rem; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 2rem; }
+.go p { flex: 1 1 18rem; max-width: 30rem; color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: var(--accent); color: var(--paper); }
+
 /* Samenspel */
 .part--names .part__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 .part--names img { aspect-ratio: 16 / 9; object-position: 50% 40%; }
@@ -519,7 +561,7 @@ figcaption {
 .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 
 /* ---------- Tablet en kleine laptop: menuknop boven, letterbalk onder ---------- */
-@media (max-width: 1159px) {
+@media (max-width: 1249px) {
   html { scroll-padding-top: 1rem; }
   :root { --strip: calc(3.25rem + env(safe-area-inset-bottom)); }
   .bar { position: relative; }
@@ -628,9 +670,22 @@ figcaption {
   .opening__photo img { aspect-ratio: 4 / 3; max-height: none; object-position: 60% 30%; }
 }
 
+@media (max-width: 860px) {
+  .strip a { gap: 0.3rem; }
+  .strip b { font-size: 0.9rem; }
+  .strip span { width: 1.6rem; height: 1.6rem; }
+}
+
 /* ---------- Telefoon: één kolom ---------- */
 @media (max-width: 680px) {
   .pair { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 1.5rem; }
+  /* Op de telefoon twee schermen, zodat ze leesbaar blijven */
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; padding-bottom: 3rem; }
+  .screens::before { left: calc(var(--gutter) * -1); }
+  .screens img { border-radius: 1.1rem; }
+  .screens img:nth-child(1) { top: 3rem; }
+  .screens img:nth-child(2) { display: none; }
+
   .item { grid-template: "head" "side" "text" / minmax(0, 1fr); row-gap: 1.35rem; padding: 2.75rem 0; }
   .item__text, .bio__text { max-width: 38rem; }
   .item:has(.motto) { grid-template-areas: "head" "text" "side"; }
@@ -699,7 +754,7 @@ figcaption {
 }
 
 /* Telefoon op zijn kant */
-@media (max-width: 1159px) and (max-height: 480px) {
+@media (max-width: 1249px) and (max-height: 480px) {
   .opening { grid-template-columns: auto minmax(0, 1fr); padding-top: 0.75rem; }
   .opening__name { grid-column: 1; font-size: min(17vw, 9rem); }
   .opening__lead { grid-column: 2; grid-row: 1; padding-top: 0.5rem; font-size: 1.05rem; }

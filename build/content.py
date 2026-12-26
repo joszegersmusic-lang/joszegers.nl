@@ -21,6 +21,9 @@ BANDS = [
     "Harmonie Nieuwenhagen", "Fanfare SDG Ommen", "Fanfare Akkrum", "Fanfare Eensgezindheid Maasbracht",
 ]
 
+# Contactadres op de site
+CONTACT = "info@joszegers.nl"
+
 LANGS = {}
 
 # ---------------------------------------------------------------- Nederlands
@@ -30,17 +33,17 @@ LANGS["nl"] = {
     "job": "Dirigent",
     "title": "Jos Zegers, dirigent",
     "description": "Jos Zegers is dirigent van de Fanfare Bereden Wapens en hoofdvakdocent HaFaBra-directie aan Conservatorium Maastricht. Daarnaast is hij chef-dirigent van het Kerkraads Symfonie Orkest en dirigent van Philharmonie Sittard.",
-    "ui": {"skip": "Naar de inhoud", "menu": "Menu", "nav": "Hoofdmenu", "strip": "Onderdelen", "dark": "Nachtmodus aan", "light": "Nachtmodus uit",
+    "ui": {"skip": "Naar de inhoud", "menu": "Menu", "nav": "Hoofdmenu", "strip": "Onderdelen", "count": "Geen cookies, alleen een anonieme bezoekerstelling.", "dark": "Nachtmodus aan", "light": "Nachtmodus uit",
            "night": "Nacht", "day": "Dag",
            "intro": "Introductie"},
-    "sections": [("functies", "Functies"), ("biografie", "Biografie"), ("onderwijs", "Onderwijs"), ("maestro", "Maestro"),
+    "sections": [("functies", "Functies"), ("biografie", "Biografie"), ("onderwijs", "Onderwijs"), ("maestro", "Maestro"), ("musicalise", "Musicalise"),
                  ("projecten", "Projecten"), ("samenspel", "Samenspel"), ("contact", "Contact")],
     "lead": "Dirigent van de Fanfare Bereden Wapens en hoofdvakdocent HaFaBra-directie aan Conservatorium Maastricht. Daarnaast chef-dirigent van het Kerkraads Symfonie Orkest en dirigent van Philharmonie Sittard.",
     "hero_alt": "Jos Zegers dirigeert een symfonieorkest.",
     "positions": [
         {"name": "Fanfare Bereden Wapens", "role": "Dirigent sinds oktober 2022",
          "text": [
-             "De Fanfare Bereden Wapens is een van de twee regimentsfanfares van de Koninklijke Landmacht. De 22 musici verzorgen de muziek bij militair ceremonieel, van beëdigingen en herdenkingen tot Prinsjesdag. Jos Zegers is er dirigent, met de rang van ritmeester.",
+             "De Fanfare Bereden Wapens is een fanfareorkest: een professioneel militair orkest van de Koninklijke Landmacht, met 22 musici. Het orkest verzorgt de muziek bij militair ceremonieel, van beëdigingen en herdenkingen tot Prinsjesdag. Jos Zegers is er dirigent, met de rang van ritmeester.",
              "Daarnaast geeft het orkest concerten in de regio's rond de landmachtkazernes en speelt het op taptoes in binnen- en buitenland. Het repertoire loopt van marsen en koralen tot jazz, pop en filmmuziek. Op concerten voor veteranen vertelt de fanfare met muziek hun verhaal. Bijzonder zijn de optredens op de fiets, in de traditie van het Korps Wielrijders.",
              "De fanfare ontstond na de bezuinigingen van 1992 en 2012, waarbij de vier fanfares van de landmacht verdwenen: de Kapel van de Limburgse Jagers, de Genie Kapel en de trompetterkorpsen van de cavalerie en de artillerie. Met de 21 musici die overbleven werd de Fanfare Bereden Wapens gevormd, die hun tradities voortzet. Binnen het orkest spelen ook een koperkwintet en een combo.",
          ],
@@ -75,7 +78,7 @@ LANGS["nl"] = {
         ],
         "munich_title": "München, 2016–2022",
         "munich": [
-            "Van 2016 tot 2022 was hij chef-dirigent van het Bundespolizeiorchester München, een beroepsorkest van 46 musici. Hij was er niet alleen dirigent, maar ook leidinggevende van het hele orkest.",
+            "Van 2016 tot 2022 was hij chef-dirigent van het Bundespolizeiorchester München, een professioneel orkest van 46 musici. Hij was er niet alleen dirigent, maar ook leidinggevende van het hele orkest.",
             "Het orkest gaf meer dan negentig optredens per seizoen: concerten, ceremonies van de Bundespolizei en benefietconcerten in Beieren.",
             "In die jaren werkte hij ook als gastdirigent, onder meer bij het Polizeiorchester Bayern, het Bundespolizeiorchester Hannover en de Münchener Symphoniker, waar hij in 2019 debuteerde.",
         ],
@@ -122,6 +125,14 @@ LANGS["nl"] = {
             ("maestropodcast.nl", "Alle afleveringen", MAESTRO_SITE),
         ],
     },
+    "musicalise": {
+        "lead": "Musicalise is een app om muziektheorie, gehoor, ritme en muziekgeschiedenis te oefenen. Jos Zegers heeft de app bedacht en ontwikkelt hem zelf.",
+        "what": "Er zijn leerlijnen voor klassiek, jazz en pop, van de eerste muziekles tot het conservatorium. Je oefent op je eigen niveau en hoort meteen wat je leest. Een stemapparaat, metronoom en intonatietrainer zitten erbij. Voor kinderen vanaf zeven jaar is er een eigen deel, Junior.",
+        "why": "De aanleiding ligt in de repetitie en de les. Wie begrijpt hoe muziek in elkaar zit, speelt vrijer, maar in een repetitie is daar te weinig tijd voor en een theorieboek gaat thuis zelden open. De app werkt met korte oefeningen, tien minuten per dag.",
+        "when": "Vanaf 1 januari 2027 in de App Store en op Google Play, gratis te downloaden en te proberen.",
+        "button": "Naar Musicalise.nl",
+        "alts": ["Musicalise op de telefoon: het startscherm met de les van vandaag.", "Musicalise op de telefoon: het leerpad met de stappen van een niveau.", "Musicalise Junior op de telefoon: een reis langs eilanden voor kinderen."],
+    },
     "projects": [
         {"name": "Pixie Dust", "meta": "Elektronische muziek",
          "text": "Onder de naam Pixie Dust produceert hij jazz-hop: instrumentale muziek met jazzharmonieën op hiphopritmes. De nummers zijn samen meer dan vijftig miljoen keer gestreamd. Live trad hij onder meer op tijdens het WMC 2022 in Kerkrade.",
@@ -156,23 +167,23 @@ LANGS["en"] = {
     "locale": "en_GB",
     "job": "Conductor",
     "title": "Jos Zegers, conductor",
-    "description": "Jos Zegers is conductor of the Fanfare Bereden Wapens of the Royal Netherlands Army and principal lecturer in wind band conducting at Conservatorium Maastricht. He is also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
-    "ui": {"skip": "Skip to content", "menu": "Menu", "nav": "Main menu", "strip": "Sections", "dark": "Night mode on", "light": "Night mode off",
+    "description": "Jos Zegers is conductor of the Fanfare Bereden Wapens of the Royal Netherlands Army and professor of wind band conducting at Conservatorium Maastricht. He is also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
+    "ui": {"skip": "Skip to content", "menu": "Menu", "nav": "Main menu", "strip": "Sections", "count": "No cookies, only an anonymous visitor count.", "dark": "Night mode on", "light": "Night mode off",
            "night": "Night", "day": "Day",
            "intro": "Introduction"},
-    "sections": [("positions", "Positions"), ("biography", "Biography"), ("teaching", "Teaching"), ("maestro", "Maestro"),
+    "sections": [("positions", "Positions"), ("biography", "Biography"), ("teaching", "Teaching"), ("maestro", "Maestro"), ("musicalise", "Musicalise"),
                  ("projects", "Projects"), ("alongside", "Alongside"), ("contact", "Contact")],
-    "lead": "Conductor of the Fanfare Bereden Wapens and principal lecturer in wind band conducting at Conservatorium Maastricht. Also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
+    "lead": "Conductor of the Fanfare Bereden Wapens and professor of wind band conducting at Conservatorium Maastricht. Also chief conductor of the Kerkraads Symfonie Orkest and conductor of Philharmonie Sittard.",
     "hero_alt": "Jos Zegers conducting a symphony orchestra.",
     "positions": [
         {"name": "Fanfare Bereden Wapens", "role": "Conductor since October 2022",
          "text": [
-             "The Fanfare Bereden Wapens is one of the two regimental fanfare bands of the Royal Netherlands Army. Its 22 musicians provide the music for military ceremonies, from swearing-in ceremonies and commemorations to Prinsjesdag, the state opening of the Dutch parliament. Jos Zegers conducts the band with the rank of ritmeester (captain).",
+             "The Fanfare Bereden Wapens is a fanfare band: a professional military band of the Royal Netherlands Army, with 22 musicians. It provides the music for military ceremonies, from swearing-in ceremonies and commemorations to Prinsjesdag, the state opening of the Dutch parliament. Jos Zegers conducts the band with the rank of ritmeester (captain).",
              "The band also gives concerts in the regions around army barracks and plays at military tattoos in the Netherlands and abroad. Its repertoire ranges from marches and chorales to jazz, pop and film music. At concerts for veterans, the band tells their story in music. It also performs on bicycles, in the tradition of the Korps Wielrijders, the army's former cyclist corps.",
              "The band was formed after the budget cuts of 1992 and 2012, which ended the army's four fanfare bands: the band of the Limburgse Jagers, the Engineers' band and the trumpet corps of the cavalry and the artillery. The 21 musicians who remained formed the Fanfare Bereden Wapens, which carries on their traditions. Within the band, a brass quintet and a combo also perform.",
          ],
          "photo": "fbw", "alt": "Jos Zegers conducting in military uniform, side-lit against a dark background."},
-        {"name": "Conservatorium Maastricht", "role": "Principal lecturer in wind band conducting since September 2022",
+        {"name": "Conservatorium Maastricht", "role": "Wind Band Conducting Professor since September 2022",
          "text": [
              "At Conservatorium Maastricht, part of Zuyd University of Applied Sciences, Jos Zegers trains conductors for wind orchestra, fanfare band and brass band, up to master's level. His students come from the Netherlands and abroad.",
              "Principal study lessons are tailored to each student: baton technique, score study and above all the rehearsal itself. Students stand in front of a real orchestra as often as possible. In class concerts, the master's students conduct the conservatoire's wind orchestra under his supervision.",
@@ -208,7 +219,7 @@ LANGS["en"] = {
         ],
         "back_title": "Back in the Netherlands",
         "back": [
-            "He returned to the Netherlands in 2022. In September he started as principal lecturer at Conservatorium Maastricht, and in October as conductor of the Fanfare Bereden Wapens. The same year he became conductor of Philharmonie Sittard, followed in 2023 by the Kerkraads Symfonie Orkest.",
+            "He returned to the Netherlands in 2022. In September he started as professor of wind band conducting at Conservatorium Maastricht, and in October as conductor of the Fanfare Bereden Wapens. The same year he became conductor of Philharmonie Sittard, followed in 2023 by the Kerkraads Symfonie Orkest.",
             "He adjudicates at wind band competitions, for the KNMO in the Netherlands and the Bayerischer Blasmusikverband in Germany.",
         ],
         "facts": [
@@ -219,13 +230,13 @@ LANGS["en"] = {
             ("2015", "Winner, Con Brio, Innsbruck"),
             ("2016–2022", "Chief conductor, Bundespolizeiorchester München"),
             ("2019", "Debut with the Münchener Symphoniker"),
-            ("2022", "Principal lecturer, Conservatorium Maastricht; conductor of the Fanfare Bereden Wapens and Philharmonie Sittard"),
+            ("2022", "Professor, Conservatorium Maastricht; conductor of the Fanfare Bereden Wapens and Philharmonie Sittard"),
             ("2023", "Chief conductor, Kerkraads Symfonie Orkest"),
         ],
         "alt": "Portrait of Jos Zegers against a dark background.",
     },
     "teaching": {
-        "lead": "Since September 2022 Jos Zegers has been principal lecturer in wind band conducting at Conservatorium Maastricht (Zuyd University of Applied Sciences), a post previously held by Jan Cober and Yvan Meylemans.",
+        "lead": "Since September 2022 Jos Zegers has been professor of wind band conducting at Conservatorium Maastricht (Zuyd University of Applied Sciences), a post previously held by Jan Cober and Yvan Meylemans.",
         "text": [
             "He trains conductors for wind orchestra, fanfare band and brass band. Lessons focus on baton technique, score study and the rehearsal itself: how to prepare a work, what to tell an orchestra and what to leave out. Since 2023 he has represented the conducting department and sat on the curriculum committee.",
             "He argues for structural music education in primary schools. That is where the path towards the conservatoire begins, and in many places that path can no longer be taken for granted.",
@@ -248,6 +259,14 @@ LANGS["en"] = {
             ("Instagram", "Follow", INSTAGRAM),
             ("maestropodcast.nl", "All episodes", MAESTRO_SITE),
         ],
+    },
+    "musicalise": {
+        "lead": "Musicalise is a Dutch-language app for practising music theory, ear training, rhythm and music history. Jos Zegers devised it and develops it himself.",
+        "what": "There are learning paths for classical music, jazz and pop, from the first music lesson to conservatoire level. You practise at your own level and hear straight away what you read. A tuner, metronome and intonation trainer are included. Children aged seven and over have a section of their own, Junior.",
+        "why": "The idea came from rehearsals and lessons. Musicians who understand how music is put together play more freely, but a rehearsal leaves too little time for that and a theory book rarely gets opened at home. The app works with short exercises, ten minutes a day.",
+        "when": "Available from 1 January 2027 in the App Store and on Google Play, free to download and try.",
+        "button": "Go to Musicalise.nl",
+        "alts": ["Musicalise on a phone: the start screen with today's lesson.", "Musicalise on a phone: the learning path with the steps of one level.", "Musicalise Junior on a phone: a journey past islands for children."],
     },
     "projects": [
         {"name": "Pixie Dust", "meta": "Electronic music",
@@ -284,17 +303,17 @@ LANGS["de"] = {
     "job": "Dirigent",
     "title": "Jos Zegers, Dirigent",
     "description": "Jos Zegers ist Dirigent der Fanfare Bereden Wapens des Königlich Niederländischen Heeres und Hauptfachlehrer für Blasorchesterdirigieren am Conservatorium Maastricht. Außerdem ist er Chefdirigent des Kerkraads Symfonie Orkest und Dirigent der Philharmonie Sittard.",
-    "ui": {"skip": "Zum Inhalt", "menu": "Menü", "nav": "Hauptmenü", "strip": "Abschnitte", "dark": "Nachtmodus an", "light": "Nachtmodus aus",
+    "ui": {"skip": "Zum Inhalt", "menu": "Menü", "nav": "Hauptmenü", "strip": "Abschnitte", "count": "Keine Cookies, nur eine anonyme Besucherzählung.", "dark": "Nachtmodus an", "light": "Nachtmodus aus",
            "night": "Nacht", "day": "Tag",
            "intro": "Einleitung"},
-    "sections": [("positionen", "Positionen"), ("biografie", "Biografie"), ("unterricht", "Unterricht"), ("maestro", "Maestro"),
+    "sections": [("positionen", "Positionen"), ("biografie", "Biografie"), ("unterricht", "Unterricht"), ("maestro", "Maestro"), ("musicalise", "Musicalise"),
                  ("projekte", "Projekte"), ("gemeinsam", "Gemeinsam"), ("kontakt", "Kontakt")],
     "lead": "Dirigent der Fanfare Bereden Wapens und Hauptfachlehrer für Blasorchesterdirigieren am Conservatorium Maastricht. Außerdem Chefdirigent des Kerkraads Symfonie Orkest und Dirigent der Philharmonie Sittard.",
     "hero_alt": "Jos Zegers dirigiert ein Sinfonieorchester.",
     "positions": [
         {"name": "Fanfare Bereden Wapens", "role": "Dirigent seit Oktober 2022",
          "text": [
-             "Die Fanfare Bereden Wapens ist eine der beiden Regimentsfanfaren des Königlich Niederländischen Heeres. Ihre 22 Musikerinnen und Musiker gestalten die Musik bei militärischen Zeremonien, von Vereidigungen und Gedenkfeiern bis zum Prinsjesdag, der Eröffnung des niederländischen Parlamentsjahres. Jos Zegers leitet das Orchester im Rang eines Rittmeisters.",
+             "Die Fanfare Bereden Wapens ist ein Fanfareorchester: ein professionelles Militärorchester des Königlich Niederländischen Heeres mit 22 Musikerinnen und Musikern. Es gestaltet die Musik bei militärischen Zeremonien, von Vereidigungen und Gedenkfeiern bis zum Prinsjesdag, der Eröffnung des niederländischen Parlamentsjahres. Jos Zegers leitet das Orchester im Rang eines Rittmeisters.",
              "Außerdem gibt das Orchester Konzerte in den Regionen rund um die Kasernen des Heeres und spielt bei Tattoos im In- und Ausland. Das Repertoire reicht von Märschen und Chorälen bis zu Jazz, Pop und Filmmusik. Bei Konzerten für Veteranen erzählt die Fanfare deren Geschichte mit Musik. Besonders sind die Auftritte auf dem Fahrrad, in der Tradition des früheren Radfahrerkorps (Korps Wielrijders).",
              "Die Fanfare entstand nach den Sparrunden von 1992 und 2012, mit denen die vier Fanfaren des Heeres aufgelöst wurden: die Kapelle der Limburgse Jagers, die Pionierkapelle und die Trompeterkorps der Kavallerie und der Artillerie. Aus den 21 verbliebenen Musikern wurde die Fanfare Bereden Wapens gebildet, die deren Traditionen fortführt. Innerhalb des Orchesters spielen auch ein Blechbläserquintett und eine Combo.",
          ],
@@ -329,7 +348,7 @@ LANGS["de"] = {
         ],
         "munich_title": "München, 2016–2022",
         "munich": [
-            "Von 2016 bis 2022 war er Chefdirigent des Bundespolizeiorchesters München, eines Berufsorchesters mit 46 Musikerinnen und Musikern. Neben der künstlerischen Leitung war er für das Orchester als Ganzes verantwortlich.",
+            "Von 2016 bis 2022 war er Chefdirigent des Bundespolizeiorchesters München, eines professionellen Orchesters mit 46 Musikerinnen und Musikern. Neben der künstlerischen Leitung war er für das Orchester als Ganzes verantwortlich.",
             "Das Orchester gab mehr als neunzig Auftritte pro Saison: Konzerte, Zeremonien der Bundespolizei und Benefizkonzerte in Bayern.",
             "In diesen Jahren war er auch als Gastdirigent tätig, unter anderem beim Polizeiorchester Bayern, beim Bundespolizeiorchester Hannover und bei den Münchener Symphonikern, wo er 2019 debütierte.",
         ],
@@ -375,6 +394,14 @@ LANGS["de"] = {
             ("Instagram", "Folgen", INSTAGRAM),
             ("maestropodcast.nl", "Alle Folgen", MAESTRO_SITE),
         ],
+    },
+    "musicalise": {
+        "lead": "Musicalise ist eine niederländischsprachige App zum Üben von Musiktheorie, Gehör, Rhythmus und Musikgeschichte. Jos Zegers hat sie entworfen und entwickelt sie selbst.",
+        "what": "Es gibt Lernwege für Klassik, Jazz und Pop, von der ersten Musikstunde bis zur Musikhochschule. Man übt auf dem eigenen Niveau und hört sofort, was man liest. Stimmgerät, Metronom und Intonationstrainer sind dabei. Für Kinder ab sieben Jahren gibt es einen eigenen Bereich, Junior.",
+        "why": "Der Anlass liegt in der Probe und im Unterricht. Wer versteht, wie Musik aufgebaut ist, spielt freier. In einer Probe fehlt dafür aber die Zeit, und ein Theoriebuch wird zu Hause selten aufgeschlagen. Die App arbeitet mit kurzen Übungen, zehn Minuten am Tag.",
+        "when": "Ab 1. Januar 2027 im App Store und bei Google Play, kostenlos zum Herunterladen und Ausprobieren.",
+        "button": "Zu Musicalise.nl",
+        "alts": ["Musicalise auf dem Smartphone: der Startbildschirm mit der Lektion von heute.", "Musicalise auf dem Smartphone: der Lernweg mit den Schritten eines Niveaus.", "Musicalise Junior auf dem Smartphone: eine Reise zu Inseln für Kinder."],
     },
     "projects": [
         {"name": "Pixie Dust", "meta": "Elektronische Musik",
