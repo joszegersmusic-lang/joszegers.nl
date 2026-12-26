@@ -44,7 +44,6 @@
     menu.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", open ? "true" : "false");
     menuButton.textContent = open ? labels.close : labels.open;
-    if (open) window.scrollTo(0, 0);
     root.classList.toggle("menu-open", open);
   }
   if (menuButton && menu) {
@@ -67,9 +66,8 @@
   function onScroll() { bar.classList.toggle("is-scrolled", window.scrollY > 8); }
   if (bar) { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
 
-  /* Markeer in het menu en de letterbalk welk onderdeel in beeld is */
-  var strip = document.querySelector(".strip");
-  var navLinks = document.querySelectorAll('.menu a[href^="#"], .strip a[href^="#"]');
+  /* Markeer in het menu welk onderdeel in beeld is */
+  var navLinks = document.querySelectorAll('.menu a[href^="#"]');
   function mark(id) {
     navLinks.forEach(function (a) {
       if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
@@ -87,8 +85,8 @@
     /* Helemaal onderaan geldt altijd het laatste onderdeel, ook op een hoog scherm */
     if (parts.length && window.innerHeight + window.scrollY >= root.scrollHeight - 4) current = parts[parts.length - 1].id;
     mark(current);
-    /* De letterbalk verschijnt zodra de naam uit beeld is */
-    if (strip && bigName) strip.classList.toggle("is-on", bigName.getBoundingClientRect().bottom < 0);
+    /* Op de telefoon komt de kleine naam in de kopbalk zodra de grote uit beeld is */
+    if (bar && bigName) bar.classList.toggle("is-past", bigName.getBoundingClientRect().bottom < bar.offsetHeight);
   }
   function askFollow() {
     if (!waiting) { waiting = true; window.requestAnimationFrame(follow); }

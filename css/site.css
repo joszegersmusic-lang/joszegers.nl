@@ -1,6 +1,6 @@
 /* joszegers.nl
    Typografie: Bodoni Moda (koppen, variabel) + Source Sans 3 (tekst), zelf gehost.
-   Structuur: secties gemarkeerd met studieletters (A, B, C ...), zoals in een partituur. */
+   Kleur: één bordeauxrood vlak (Maestro), verder papier en inkt. */
 
 @font-face {
   font-family: "Bodoni Moda";
@@ -79,7 +79,6 @@
   --gutter: max(var(--edge), calc((100vw - 100rem) / 2));
   --gap: clamp(1.75rem, 4vw, 4rem);
   --bar: 3.75rem;
-  --strip: 0rem;
 }
 
 *,
@@ -143,20 +142,6 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 .skip:focus { top: 0.75rem; }
 
-/* Studieletter: het teken waarmee musici in een partituur een plek aanwijzen */
-.mark {
-  display: inline-grid;
-  place-items: center;
-  width: 1.7em;
-  height: 1.7em;
-  border: 1.5px solid currentColor;
-  color: var(--accent);
-  font-family: var(--display);
-  font-weight: 700;
-  font-variation-settings: "opsz" 11;
-  line-height: 1;
-}
-
 /* ---------- Kopbalk ---------- */
 .bar {
   position: sticky;
@@ -185,29 +170,22 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .nav { margin-left: auto; }
 .menu {
   display: flex;
-  gap: clamp(0.8rem, 1.5vw, 1.4rem);
-  font-size: 0.95rem;
+  gap: clamp(1rem, 1.9vw, 1.9rem);
+  font-size: 1rem;
 }
 .menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   min-height: 2.75rem;
   text-decoration: none;
   white-space: nowrap;
 }
-.menu a span {
-  display: inline-grid;
-  place-items: center;
-  width: 1.45em;
-  height: 1.45em;
+.menu a[aria-current] {
   color: var(--accent);
-  font-family: var(--display);
-  font-weight: 700;
-  font-variation-settings: "opsz" 11;
-  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
 }
-.menu a[aria-current] span { background: var(--accent); color: var(--paper); }
 
 .langs { display: flex; font-size: 0.9rem; }
 .langs a {
@@ -247,9 +225,6 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   :root:not([data-theme="light"]) .theme__sun { display: block; }
   :root:not([data-theme="light"]) .theme__moon { display: none; }
 }
-
-/* ---------- Letterbalk (telefoon en tablet) ---------- */
-.strip { display: none; }
 
 /* ---------- Opening ---------- */
 .opening {
@@ -301,7 +276,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* ---------- Secties ---------- */
 .part {
   display: grid;
-  grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   column-gap: var(--gap);
   padding: clamp(4rem, 8vw, 7.5rem) var(--gutter);
 }
@@ -311,15 +286,12 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   position: sticky;
   top: calc(var(--bar) + 2rem);
   align-self: start;
-  display: grid;
-  gap: 1rem;
-  justify-items: start;
 }
 .part h2 {
   font-family: var(--display);
   font-weight: 600;
   font-variation-settings: "opsz" 24;
-  font-size: clamp(2.25rem, 4.1vw, 3.75rem);
+  font-size: clamp(1.85rem, 3.5vw, 3.6rem);
   line-height: 1;
   letter-spacing: -0.015em;
 }
@@ -494,7 +466,7 @@ figcaption {
 }
 .button:hover { background: var(--accent); color: var(--paper); }
 
-/* Samenspel */
+/* Samenwerkingen */
 .part--names .part__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 .part--names img { aspect-ratio: 16 / 9; object-position: 50% 40%; }
 .names {
@@ -560,13 +532,8 @@ figcaption {
 .foot ul { display: flex; gap: 1.25rem; }
 .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 
-/* ---------- Tablet en kleine laptop: menuknop boven, letterbalk onder ---------- */
-@media (max-width: 1249px) {
-  html { scroll-padding-top: 1rem; }
-  :root { --strip: calc(3.25rem + env(safe-area-inset-bottom)); }
-  .bar { position: relative; }
-  .bar.is-scrolled { border-bottom-color: transparent; }
-  .part__head { top: 2rem; }
+/* ---------- Tablet en kleine laptop: menuknop in een kopbalk die meeloopt ---------- */
+@media (max-width: 1159px) {
   .menu-button { display: inline-flex; order: 3; margin-left: -0.25rem; }
   .nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; }
   .tools { margin-left: auto; }
@@ -595,74 +562,20 @@ figcaption {
     font-size: 1.9rem;
     line-height: 1.1;
   }
-  .menu a span,
-  .menu a[aria-current] span {
-    width: 1.8em;
-    height: 1.8em;
-    border: 1.5px solid var(--accent);
-    background: none;
-    color: var(--accent);
-    font-size: 0.95rem;
-  }
+  .menu a[aria-current] { text-decoration: none; }
   html.menu-open { overflow: hidden; }
+}
 
-  .strip {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 15;
-    display: block;
-    padding: 0 max(0.5rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0.5rem, env(safe-area-inset-left));
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
-    visibility: hidden;
-    transform: translateY(100%);
-    transition: transform 0.25s ease, visibility 0s 0.25s;
-  }
-  .strip.is-on { visibility: visible; transform: none; transition: transform 0.25s ease; }
-  .menu-open .strip { visibility: hidden; }
-  .strip ol { display: flex; max-width: 60rem; margin: 0 auto; }
-  .strip li { flex: 1 1 0; min-width: 0; }
-  .strip a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    height: 3.25rem;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .strip a:hover { color: inherit; }
-  .strip a:focus-visible { outline-offset: -3px; }
-  .strip span {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border: 1.5px solid transparent;
-    color: var(--accent);
-    font-family: var(--display);
-    font-weight: 700;
-    font-variation-settings: "opsz" 11;
-    font-size: 1.05rem;
-    line-height: 1;
-  }
-  .strip b { font-weight: 400; font-size: 0.95rem; }
-  .strip a[aria-current] span { background: var(--accent); color: var(--paper); }
-  .strip a[aria-current] b { font-weight: 600; }
-  .foot { padding-bottom: calc(1.25rem + var(--strip)); }
-
+/* Jaartallen onder de biografie zolang de kolom ernaast te smal is */
+@media (max-width: 1279px) {
   .part--bio .part__body { grid-template: "lead side" auto "text side" 1fr "facts facts" auto / minmax(0, 1.2fr) minmax(0, 0.8fr); }
 }
 
 /* ---------- Tablet staand: kop boven de tekst, foto ernaast ---------- */
 @media (max-width: 860px) {
   .part { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
-  .part__head {
-    position: static;
-    grid-auto-flow: column;
-    align-items: center;
-    justify-content: start;
-  }
+  .part__head { position: static; }
+  .part h2 { font-size: 3rem; }
   .opening { grid-template-columns: minmax(0, 1fr); }
   .opening__name { font-size: min(27.4vw, 15rem); margin-bottom: 0.17em; }
   .opening__name span + span { padding-left: 0.2em; }
@@ -670,10 +583,9 @@ figcaption {
   .opening__photo img { aspect-ratio: 4 / 3; max-height: none; object-position: 60% 30%; }
 }
 
-@media (max-width: 860px) {
-  .strip a { gap: 0.3rem; }
-  .strip b { font-size: 0.9rem; }
-  .strip span { width: 1.6rem; height: 1.6rem; }
+/* Smalle tekstkolom naast de kop: de twee tekstblokken onder elkaar */
+@media (min-width: 861px) and (max-width: 980px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 }
 
 /* ---------- Telefoon: één kolom ---------- */
@@ -717,25 +629,26 @@ figcaption {
   .part { padding-block: 3.5rem; }
   .part--names .part__body { gap: 2.5rem; }
 
-  /* De naam staat er direct onder in het groot; talen vooraan */
-  .bar { gap: 0.5rem; }
+  /* Bovenaan staat de naam al in het groot en staan de talen vooraan.
+     Is de naam uit beeld, dan neemt de kleine naam die plek in. */
+  .bar { --bar: 3.5rem; gap: 0.5rem; }
   .bar__name { display: none; }
   .tools { flex: 1; justify-content: space-between; margin: 0; }
   .langs { margin-left: -0.5rem; }
+  .bar.is-past .bar__name { display: block; }
+  .bar.is-past .langs { display: none; }
+  .bar.is-past .tools { justify-content: flex-end; }
+  .menu-open .bar .bar__name { display: none; }
+  .menu-open .bar .langs { display: flex; }
+  .menu-open .bar .tools { justify-content: space-between; }
   .menu-button { margin: 0; }
 
   .opening { padding-top: 1.25rem; }
   .opening__photo { margin-top: 1.75rem; }
   .opening__photo img { aspect-ratio: 4 / 5; object-position: 66% 50%; }
   .lead { font-size: 1.22rem; }
-  .part h2 { font-size: 2.5rem; }
+  .part h2 { font-size: min(2.5rem, 10.4vw); }
   .part h3 { font-size: 1.65rem; }
-
-  /* Letterbalk: alleen het onderdeel in beeld krijgt zijn naam */
-  .strip li { flex: 1 1 0; }
-  .strip li:has([aria-current]) { flex: 0 0 auto; padding-inline: 0.5rem; }
-  .strip b { display: none; }
-  .strip a[aria-current] b { display: block; }
 
   /* Artiesten als doorlopende regel in plaats van een lange lijst */
   .names, .names:not(.names--run) { columns: auto; font-size: 1.1rem; }
@@ -750,11 +663,10 @@ figcaption {
 @media (max-width: 350px) {
   .theme__label { display: none; }
   .names--run li { white-space: normal; }
-  .strip li:has([aria-current]) { padding-inline: 0.2rem; }
 }
 
 /* Telefoon op zijn kant */
-@media (max-width: 1249px) and (max-height: 480px) {
+@media (max-width: 1159px) and (max-height: 480px) {
   .opening { grid-template-columns: auto minmax(0, 1fr); padding-top: 0.75rem; }
   .opening__name { grid-column: 1; font-size: min(17vw, 9rem); }
   .opening__lead { grid-column: 2; grid-row: 1; padding-top: 0.5rem; font-size: 1.05rem; }
@@ -763,10 +675,9 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   .opening__name { animation: none; }
-  .strip, .strip.is-on { transition: none; }
 }
 
 @media print {
-  .bar, .strip { display: none; }
+  .bar { display: none; }
   .part__head { position: static; }
 }

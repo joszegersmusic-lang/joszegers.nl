@@ -19,7 +19,6 @@ from content import CONTACT, LANGS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.joszegers.nl"
-LETTERS = "ABCDEFGHI"
 
 
 def typo(x):
@@ -60,11 +59,10 @@ def photo(key, alt, caption=None, cls=""):
     return f"<figure{c}>\n              {img(name, widths, w, h, alt, sizes)}{cap}\n            </figure>"
 
 
-def section(i, sid, title, body, cls=""):
+def section(sid, title, body, cls=""):
     return f'''
     <section class="part{(' ' + cls) if cls else ''}" id="{sid}" aria-labelledby="h-{sid}">
       <header class="part__head">
-        <span class="mark" aria-hidden="true">{LETTERS[i]}</span>
         <h2 id="h-{sid}">{title}</h2>
       </header>
       <div class="part__body">{body}
@@ -95,7 +93,7 @@ def build(code, proef=False):
             </div>
           </li>'''
 
-    # A: functies
+    # Functies
     rows = []
     for e in t["positions"]:
         side = ""
@@ -112,7 +110,7 @@ def build(code, proef=False):
         rows.append(item(e["name"], e["role"], e["text"], e.get("link"), side, e.get("cls", "")))
     s_a = f'\n        <ul class="items">{"".join(rows)}\n        </ul>'
 
-    # B: biografie
+    # Biografie
     b = t["bio"]
     facts = "".join(f"\n            <div><dt>{y}</dt><dd>{d}</dd></div>" for y, d in b["facts"])
     s_b = f'''
@@ -125,7 +123,7 @@ def build(code, proef=False):
         <dl class="facts">{facts}
         </dl>'''
 
-    # C: onderwijs
+    # Onderwijs
     o = t["teaching"]
     s_c = f'''
         <p class="lead">{o["lead"]}</p>
@@ -139,7 +137,7 @@ def build(code, proef=False):
           </div>
         </div>'''
 
-    # D: Maestro
+    # Maestro
     m = t["maestro"]
     links = "".join(
         f'\n              <li><a href="{u}" rel="noopener" data-goatcounter-click="joszegers-klik-maestro"><span class="listen__name">{n}</span> <span class="listen__do">{d}</span></a></li>'
@@ -156,7 +154,7 @@ def build(code, proef=False):
           </div>
         </div>'''
 
-    # E: Musicalise
+    # Musicalise
     u = t["musicalise"]
     screens = "".join(
         f'''
@@ -179,14 +177,14 @@ def build(code, proef=False):
           <p>{u["when"]}</p>
         </div>'''
 
-    # F: projecten
+    # Projecten
     works = []
     for w in t["projects"]:
         side = ("\n            " + photo(w["photo"], w["alt"])) if w.get("photo") else ""
         works.append(item(w["name"], w["meta"], [w["text"]], w.get("link"), side, "is-land"))
     s_e = f'\n        <ul class="items">{"".join(works)}\n        </ul>'
 
-    # G: samenspel
+    # Samenwerkingen
     g = t["together"]
     artists = "".join(f"\n            <li>{n}</li>" for n in sorted(g["artists"], key=lambda x: x.lower().replace("é", "e")))
     bands = "".join(f"\n            <li>{n}</li>" for n in g["bands"])
@@ -204,7 +202,7 @@ def build(code, proef=False):
           </ul>
         </div>'''
 
-    # H: contact
+    # Contact
     c = t["contact"]
     asks = "".join(
         f'\n            <li><a href="mailto:{CONTACT}?subject={quote(subj)}" data-goatcounter-click="joszegers-klik-contact">{label}</a></li>'
@@ -221,10 +219,9 @@ def build(code, proef=False):
 
     bodies = [s_a, s_b, s_c, s_d, s_m, s_e, s_f, s_g]
     classes = ["", "part--bio", "", "part--maestro", "part--musicalise", "", "part--names", "part--contact"]
-    sections = "".join(section(i, sid, title, bodies[i], classes[i]) for i, (sid, title) in enumerate(sec))
+    sections = "".join(section(sid, title, bodies[i], classes[i]) for i, (sid, title) in enumerate(sec))
 
-    menu = "".join(f'\n        <li><a href="#{sid}"><span>{LETTERS[i]}</span>{title}</a></li>' for i, (sid, title) in enumerate(sec))
-    strip = "".join(f'\n      <li><a href="#{sid}"><span>{LETTERS[i]}</span> <b>{title}</b></a></li>' for i, (sid, title) in enumerate(sec))
+    menu = "".join(f'\n        <li><a href="#{sid}">{title}</a></li>' for sid, title in sec)
 
     langs = []
     for lc, label, href in [("nl", "Nederlands", "/"), ("en", "English", "/en/"), ("de", "Deutsch", "/de/")]:
@@ -310,11 +307,6 @@ def build(code, proef=False):
     </ul>
   </footer>
 
-  <nav class="strip" aria-label="{t["ui"]["strip"]}">
-    <ol>{strip}
-    </ol>
-  </nav>
-
   <script src="/js/site.js" defer></script>
 </body>
 </html>
@@ -366,7 +358,7 @@ def proefversie(doel):
         page = re.sub(r'\n  <script type="application/ld\+json">.*?</script>', "", page)
         page = page.replace('href="/en/"', 'href="en.html"').replace('href="/de/"', 'href="de.html"').replace('href="/"', 'href="index.html"')
         page = re.sub(r'(?<=[" ])/(css|js|img|fonts|favicon)', r"\1", page)
-        page = page.replace("</title>", '</title>\n  <meta name="claude:search" content="Proefversie van de website van dirigent Jos Zegers: grote naam in Bodoni, studieletters A tot en met G als menu, nachtmodus en een letterbalk op de telefoon. In Nederlands, Engels en Duits.">', 1)
+        page = page.replace("</title>", '</title>\n  <meta name="claude:search" content="Proefversie van de website van dirigent Jos Zegers: grote naam in Bodoni, foto’s van rand tot rand, een nachtmodus en een menu dat op de telefoon meeloopt. In Nederlands, Engels en Duits.">', 1)
         page = re.sub("<title>.*?</title>", "<title>joszegers.nl, ontwerp A (proefversie)</title>", page, count=1)
         page = page.replace("</body>", PROEF_SCRIPT + "</body>")
         name = "index.html" if code == "nl" else f"{code}.html"
