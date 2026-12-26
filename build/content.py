@@ -66,9 +66,7 @@ LANGS["nl"] = {
          "text": [
              "Philharmonie Sittard begon in 1887 met twaalf muzikanten. Inmiddels is het een groot harmonieorkest van meer dan 75 musici, dat speelt op het hoogste niveau.",
              "Het orkest is het hart van een muziekvereniging met bijna 250 leden, vier orkesten, een slagwerkensemble en een eigen opleiding voor nieuwe muzikanten. Thuisbasis is het Phillokaal, een voormalige balzaal in Sittard.",
-         ],
-         "quote": ("Ons zal de vriendschap steeds verbinden,", "de kunst in ons vereerders vinden."),
-         "quote_note": "Motto uit de begintijd van het orkest"},
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (1983) begon op zijn achtste met hobo. Inmiddels staat hij voor symfonieorkest, militaire fanfare en harmonie, en leidt hij aan Conservatorium Maastricht dirigenten op.",
@@ -201,9 +199,7 @@ LANGS["en"] = {
          "text": [
              "Philharmonie Sittard started in 1887 with twelve musicians. Today it is a large wind orchestra of more than 75 musicians, playing at the highest level.",
              "The orchestra is the heart of a music society with nearly 250 members, four orchestras, a percussion ensemble and its own training programme for new players. Its home is the Phillokaal, a former ballroom in Sittard.",
-         ],
-         "quote": ("Ons zal de vriendschap steeds verbinden,", "de kunst in ons vereerders vinden."),
-         "quote_note": "The orchestra's motto from its early days: “Friendship will always unite us, and art will find admirers in us.”"},
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (born 1983) took up the oboe at the age of eight. Today he conducts a symphony orchestra, a military fanfare band and a wind orchestra, and trains conductors at Conservatorium Maastricht.",
@@ -336,9 +332,7 @@ LANGS["de"] = {
          "text": [
              "Die Philharmonie Sittard begann 1887 mit zwölf Musikern. Heute ist sie ein großes Blasorchester mit mehr als 75 Musikerinnen und Musikern, das auf höchstem Niveau spielt.",
              "Das Orchester ist das Herz eines Musikvereins mit fast 250 Mitgliedern, vier Orchestern, einem Schlagzeugensemble und einer eigenen Ausbildung für neue Musiker. Zuhause ist das Phillokaal, ein ehemaliger Ballsaal in Sittard.",
-         ],
-         "quote": ("Ons zal de vriendschap steeds verbinden,", "de kunst in ons vereerders vinden."),
-         "quote_note": "Motto aus der Anfangszeit des Orchesters: „Die Freundschaft wird uns stets verbinden, die Kunst in uns Verehrer finden.“"},
+         ]},
     ],
     "bio": {
         "lead": "Jos Zegers (geb. 1983) begann mit acht Jahren Oboe zu spielen. Heute dirigiert er ein Sinfonieorchester, eine Militärfanfare und ein Blasorchester und bildet am Conservatorium Maastricht Dirigentinnen und Dirigenten aus.",
