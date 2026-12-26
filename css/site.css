@@ -32,6 +32,7 @@
   --rule: #d6d7d1;
   --accent: #8e1d2c;
   --photo: #e4e4df;
+  --soft: #efeee7;
   --band: #8e1d2c;
   --band-ink: #fdf6f1;
   --band-ink-2: #f0cfcb;
@@ -47,6 +48,7 @@
   --rule: #2a3851;
   --accent: #ee8e99;
   --photo: #18243a;
+  --soft: #142136;
   --band: #451220;
   --band-ink: #f6e9e4;
   --band-ink-2: #dcaeb0;
@@ -62,6 +64,7 @@
     --rule: #2a3851;
     --accent: #ee8e99;
     --photo: #18243a;
+    --soft: #142136;
     --band: #451220;
     --band-ink: #f6e9e4;
     --band-ink-2: #dcaeb0;
@@ -424,7 +427,11 @@ figcaption {
 .listen a:hover .listen__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .listen a:hover .listen__do { color: var(--band-ink); }
 
-/* Musicalise: drie schermen als noten op een notenbalk */
+/* Musicalise: een eigen, licht getint vlak direct onder de functies,
+   met drie schermen als noten op een notenbalk */
+.part--musicalise { background: var(--soft); }
+.part + .part--musicalise,
+.part--musicalise + .part { border-top: 0; }
 .screens {
   position: relative;
   display: grid;

@@ -217,8 +217,8 @@ def build(code, proef=False):
         </div>
         {photo("zw", c["alt"])}'''
 
-    bodies = [s_a, s_b, s_c, s_d, s_m, s_e, s_f, s_g]
-    classes = ["", "part--bio", "", "part--maestro", "part--musicalise", "", "part--names", "part--contact"]
+    bodies = [s_a, s_m, s_b, s_c, s_d, s_e, s_f, s_g]
+    classes = ["", "part--musicalise", "part--bio", "", "part--maestro", "", "part--names", "part--contact"]
     sections = "".join(section(sid, title, bodies[i], classes[i]) for i, (sid, title) in enumerate(sec))
 
     menu = "".join(f'\n        <li><a href="#{sid}">{title}</a></li>' for sid, title in sec)
